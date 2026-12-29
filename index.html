@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12:21</title>
+<meta name="description" content="Dein rostiger Kampfroboter hält die Maschinen auf. Mach ihn stärker und reise durch die Zeitalter. Du musst nichts herunterladen.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="12:21: Zieh den Riss durch die Zeit">
+<meta property="og:description" content="Dein rostiger Kampfroboter hält die Maschinen auf. Mach ihn stärker und reise durch die Zeitalter. Du musst nichts herunterladen.">
+<link rel="icon" type="image/png" sizes="16x16" href="tab-1221-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="tab-1221-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="tab-1221-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="tab-1221-96.png">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<link rel="canonical" href="https://hblabs1221.github.io/">
+<link rel="alternate" hreflang="de" href="https://hblabs1221.github.io/">
+<link rel="alternate" hreflang="en" href="https://hblabs1221.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://hblabs1221.github.io/">
+<meta property="og:url" content="https://hblabs1221.github.io/">
+<meta property="og:image" content="https://hblabs1221.github.io/teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rostiger Mech schießt auf zwei Flugdrohnen, am Himmel ein Riss">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#35332c">
+<style>
+:root{color-scheme:dark;--himmel:#84cbea;--erde:#35332c;--tiefe:#141312;--tinte:#0b0908;--strom:#ffbf5e;--gold:#a25a40;--golddunkel:#5e3325;--stahl:#1f1b19;--tx:#f3efe4;--mu:#c4cdca;--aus:cubic-bezier(.23,1,.32,1);--rand:max(5vw,16px,env(safe-area-inset-left,0px));--schmal:"Avenir Next Condensed","Roboto Condensed",sans-serif-condensed,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;background:var(--tiefe)}
+body{color:var(--tx);font:18px/1.5 "Avenir Next",system-ui,Roboto,sans-serif;overflow-x:clip}
+img,svg,video{display:block;max-width:100%;height:auto}
+h2,h3,.kn,.zeiten button,nav a,summary{font-family:var(--schmal);font-weight:800}
+h2{font-size:clamp(38px,5.4vw,72px);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:25px;line-height:1.15}
+p{max-width:58ch;text-wrap:pretty}
+.leise{color:var(--mu);font-size:16px}
+.weg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sprung{position:absolute;left:16px;top:-60px;z-index:9;padding:12px 16px;background:#fff;color:var(--tinte)}
+.sprung:focus{top:8px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.kn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:3px solid var(--gold);border-radius:8px;background:var(--strom);color:var(--tinte);font-size:24px;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 5px 0 var(--golddunkel);transition:transform 140ms var(--aus),box-shadow 140ms var(--aus)}
+.kn:active{transform:translateY(5px);box-shadow:0 0 0 var(--golddunkel)}
+.kn{border:0 solid #0000;border-radius:0;border-image:url(warnknopf.webp) 0 134 fill/0 68px stretch;background:none;box-shadow:none;color:#15120a;padding:0 72px;white-space:nowrap}
+.kn:active{transform:translateY(3px);box-shadow:none}
+.kn.zwei{border:12px solid var(--gold);background:none;border-image:url(platte.webp) 38 fill/17px stretch;color:var(--tx);font-size:21px;padding:0 14px}
+#halt{margin:12px 0 0;font-size:18px;min-height:48px}
+.kn.zwei:active{transform:translateY(2px)}
+@media (hover:hover) and (pointer:fine){.kn:hover{filter:brightness(1.12)}}
+
+/* Der Zeitriss: vier Zeiten liegen übereinander, der Riss schneidet sie auf */
+#start{display:grid;grid-template-rows:auto 1fr auto;height:100svh;min-height:600px;max-height:1080px}
+.bild{position:relative;overflow:hidden;background:var(--himmel);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.zeit{position:absolute;inset:0;overflow:hidden;background:var(--h)}
+.zeit+.zeit{clip-path:inset(0 0 0 100%)}
+.zeit img{pointer-events:none}
+.welt{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 45%}
+.dunst{position:absolute;inset:0;background:linear-gradient(var(--h) 22%,transparent 58%);opacity:.8}
+.ziffern{position:absolute;left:50%;top:5%;width:min(86vw,96vh,1000px);transform:translateX(-50%);fill:none;stroke:var(--f);stroke-width:26}
+.mech{position:absolute;bottom:7%;left:43%;width:min(37vw,62vh);translate:-50% 0}
+.tor{position:absolute;bottom:7%;right:3vw;width:min(28vw,50vh);display:grid;place-items:end center}
+.tor>*{grid-area:1/1}
+.tor .portal{width:116%;max-width:none;align-self:center;-webkit-mask:radial-gradient(closest-side,#000 80%,#0000);mask:radial-gradient(closest-side,#000 80%,#0000)}
+.tor .portal+img{position:relative}
+.dunkel .tor{right:auto;left:50%;transform:translateX(-50%);width:min(44vw,40vh)}
+.riss{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+.riss polyline{vector-effect:non-scaling-stroke;stroke-linejoin:miter}
+.riss :first-child{stroke:var(--tinte);stroke-width:14px}
+.riss :last-child{stroke:#fff;stroke-width:6px}
+.strich{position:relative;z-index:3;height:0;max-width:none!important}
+.strich i{position:absolute;left:50%;top:0;width:clamp(760px,100%,1000px);aspect-ratio:1600/120;translate:-50% -50%;background:url(balken.webp) center/100% 100%}
+.strich b{position:absolute;left:50%;top:0;width:300px;height:190px;translate:-50% -50%;background:radial-gradient(closest-side,#ffb347aa,#ff9a2e33 45%,#ff9a2e00)}
+h2 span,h3{color:var(--tx)}
+h2{position:relative;z-index:0}
+#trailer{padding-top:clamp(64px,7vw,100px)!important}.boden{padding-bottom:46px!important}
+section:not(#melden)>h2,section:not(#melden) div>h2{width:fit-content;max-width:100%;margin-top:42px;padding:28px 34px 30px;font-size:clamp(29px,3.6vw,50px);line-height:1.04;border:0 solid #0000;border-image:url(platte.webp) 38 fill/28px stretch;filter:drop-shadow(0 8px 12px #000a)}
+h2 span{position:relative;z-index:2;background:url(farbe.webp) 0 0/600px;-webkit-background-clip:text;background-clip:text;color:#0000;filter:drop-shadow(0 -1.5px 0 #1a1510) drop-shadow(0 1.5px 0 #b9b3a455)}
+h2::before{content:"";position:absolute;z-index:3;left:50%;top:-25px;width:150px;aspect-ratio:210/45;translate:-50% 0;background:url(roehre.webp) center/100% 100%}
+h2::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;bottom:0;background:radial-gradient(62% 120% at 50% -8%,#ffe2a0d9,#ffbf5e66 42%,#ffbf5e00 75%);mix-blend-mode:soft-light}
+.hof{position:absolute;z-index:-1;left:50%;top:-10px;width:330px;height:210px;translate:-50% -50%;background:radial-gradient(closest-side,#ffc56b88,#ffb34700)}
+
+/* Leben: Ebenen aus effekte.js */
+.luft,.vorn,.auf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tor>canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
+.schein{position:absolute;right:-12vw;bottom:-14%;width:min(62vw,96vh);height:78%;opacity:0;pointer-events:none;mix-blend-mode:overlay;background:radial-gradient(closest-side,#ff4a1e,#ff3a1488 45%,#ff2a1000)}
+.dunkel .schein{right:auto;left:50%;transform:translateX(-50%)}
+.lebt .kopf{animation:blick 19s linear infinite}
+.still .kopf{animation:none}
+@keyframes blick{0%,100%{rotate:0deg}6%,15%{rotate:2.6deg}22%,34%{rotate:-2.4deg}41%,52%{rotate:1.2deg}58%,66%{rotate:3deg}74%,88%{rotate:-2.9deg}}
+.funke{position:fixed;z-index:9;width:9px;height:9px;background:var(--gold);box-shadow:0 0 0 2px var(--tinte);pointer-events:none;clip-path:polygon(50% 0,100% 70%,0 100%)}
+nav{background:var(--erde);display:flex;justify-content:center;gap:clamp(8px,3vw,36px)}
+nav a{display:grid;place-items:center;min-height:52px;padding-inline:12px;color:var(--tx);font-size:20px;text-decoration:none}
+nav .sprache{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:18px}
+nav .sprache span{padding:2px 5px;border-radius:5px}
+html[lang=de] .sprache span:first-child,html[lang=en] .sprache span:last-child{background:var(--strom);color:var(--tinte)}
+html[lang=de] .nur[lang=en],html[lang=en] .nur[lang=de]{display:none}
+@media (max-width:400px){nav{gap:0}nav a{padding-inline:9px}}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:focus-visible{outline-offset:-6px}
+
+.boden{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 48px;align-items:center;margin-top:-14px;padding:34px var(--rand) 24px;background:var(--erde);clip-path:polygon(0 14px,7% 4px,15% 12px,24% 2px,33% 11px,41% 6px,52% 14px,60% 3px,71% 12px,79% 5px,88% 13px,95% 4px,100% 10px,100% 100%,0 100%)}
+.boden p{font-size:clamp(18px,1.8vw,23px);line-height:1.35;font-weight:600;max-width:40ch}
+.zeiten{position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.zeiten::before{content:"";position:absolute;inset:0 75% 0 0;border:3px solid var(--strom);border-radius:7px;box-shadow:0 0 26px 3px #ffb347cc,inset 0 0 20px #ffb347aa;background:linear-gradient(#ffb34755,#ffb34718) #3a2a17;transform:translateX(calc(var(--v,0)*100%));transition:transform 280ms var(--aus)}
+.zeiten button{position:relative;transition:color 160ms;min-height:60px;padding:0 4px;border:0 solid #0000;border-image:url(platte.webp) 38 fill/18px stretch;border-radius:0;background:none;color:#f1e6cc;text-shadow:0 1px 2px #000;font-size:clamp(17px,1.7vw,22px);line-height:1;cursor:pointer;touch-action:manipulation}
+.zeiten [aria-pressed=true]{color:#fff;border-image:none;text-shadow:none}
+.zeiten button:focus-visible{outline-offset:-3px;outline-color:var(--gold)}
+
+main{overflow-x:clip}
+section:not(#start)>*{max-width:1280px;margin-inline:auto}
+#trailer{padding:clamp(40px,6vw,88px) var(--rand) clamp(64px,9vw,130px);background:linear-gradient(var(--erde) 40%,#242320)}
+#trailer .bald{width:100%;aspect-ratio:16/9;border:14px solid var(--gold);border-image:url(rost-rahmen.webp) 38/24px stretch;box-shadow:0 10px 30px #000a;background:#000}
+.lebt #trailer .bald.da{animation:aufriss 800ms var(--aus) backwards}
+@keyframes aufriss{from{clip-path:polygon(0 47%,12% 53%,25% 46%,38% 54%,50% 47%,63% 53%,76% 46%,88% 54%,100% 48%,100% 52%,88% 58%,76% 50%,63% 57%,50% 51%,38% 58%,25% 50%,12% 57%,0 51%)}to{clip-path:polygon(0 0,12% 0,25% 0,38% 0,50% 0,63% 0,76% 0,88% 0,100% 0,100% 100%,88% 100%,76% 100%,63% 100%,50% 100%,38% 100%,25% 100%,12% 100%,0 100%)}}
+.unter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;margin-top:28px}
+.unter .leise{margin-top:12px}
+
+#bilder{padding:clamp(40px,5vw,70px) 0 clamp(64px,9vw,120px);background:linear-gradient(#242320,#24232000 12%,#24232000 60%,#242320d9 80%,#242320),url(wand.webp) center/cover}
+#bilder h2{padding-inline:var(--rand)}
+#bilder ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,44px);list-style:none;margin-top:32px;padding:0 var(--rand)}
+#bilder li{margin:0}
+#bilder img{width:100%;border:11px solid var(--gold);border-image:url(rost-rahmen.webp) 38/24px stretch;box-shadow:0 10px 30px #000a;background:var(--tiefe)}
+#bilder h3{margin-top:16px;font-size:28px}
+#bilder p{margin-top:6px}
+@media (max-width:900px){#bilder ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72vw,300px);gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rand);padding-bottom:12px}#bilder li{scroll-snap-align:start}}
+
+#bunker{position:relative;padding:0 var(--rand);background:linear-gradient(#242320,var(--tiefe) 70%)}
+#bunker>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+#bunker img{width:100%}
+.bunkerbild{position:relative;-webkit-mask:linear-gradient(#0000,#000 9%,#000 88%,#0000),linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 9%,#000 88%,#0000),linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-composite:intersect}
+#bunker p{margin-top:20px;font-size:20px}
+
+#spielen{padding-bottom:clamp(56px,8vw,110px);background:var(--tiefe)}
+.halle{position:relative;max-width:none!important;min-height:min(78vh,720px);display:grid;align-content:start;overflow:hidden;background:url(halle-breit.webp) calc(68vw - 1300px) -40px/2600px auto no-repeat}
+.halle::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--tiefe),#14131299 38%,#14131200 65%,var(--tiefe))}
+.halle::after{content:"";position:absolute;inset:0;background:var(--tiefe);opacity:0;pointer-events:none}
+.lebt .halle.da::after{animation:licht 1100ms steps(1) both}
+@keyframes licht{0%{opacity:.8}18%{opacity:.25}26%{opacity:.8}44%{opacity:.15}50%{opacity:.65}60%{opacity:0}}
+.halle>*{position:relative}.halle>.auf{position:absolute}
+.halle .text{padding:clamp(56px,8vw,110px) var(--rand) 0;width:100%;max-width:1410px;margin-inline:auto}
+.halle p{margin:16px 0 22px;font-size:20px;max-width:34ch}
+.halle{min-height:690px!important}
+.halle img{position:absolute;left:68vw;translate:-50% 0;bottom:92px;width:min(40vw,460px)}
+.halle .holo{position:absolute;left:68vw;translate:-50% 0;bottom:70px;width:min(44vw,520px);aspect-ratio:4.2;border:3px solid var(--strom);border-radius:50%;box-shadow:0 0 14px 2px #ffe9bd,0 0 60px 12px #ffb347b0,inset 0 0 46px #ffb347d0;background:#ffb34733}
+.halle .holo::after{content:"";position:absolute;inset:-60% -32%;background:radial-gradient(closest-side,#ffb34773,#ffb34700)}
+.halle .holo::before{content:"";position:absolute;inset:-150% 0 50%;background:linear-gradient(#ffb34700,#ffb34785);-webkit-mask:radial-gradient(50% 100% at 50% 100%,#000,#0000);mask:radial-gradient(50% 100% at 50% 100%,#000,#0000)}
+.schritte{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px 56px;padding-top:32px;width:calc(100% - 2*var(--rand))}
+ol{padding-left:1.3em;margin-top:8px}li+li{margin-top:4px}
+
+#melden{padding:clamp(48px,7vw,90px) var(--rand);background:linear-gradient(var(--tiefe),var(--erde) 30%)}
+.paar{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,3vw,44px)}
+.paar>div{padding:clamp(24px,3vw,40px) clamp(18px,3vw,40px);background:var(--stahl);border:12px solid var(--gold);position:relative;z-index:0;border-image:url(rost-rahmen.webp) 38/24px stretch;align-self:start}
+.paar h2{font-size:clamp(34px,4vw,52px);margin-bottom:18px}
+.paar .kn.zwei{display:flex;width:100%;margin-top:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.voll{grid-column:1/-1}
+label{display:block;font-size:17px;font-weight:600}
+input,select,textarea{width:100%;min-height:50px;margin-top:6px;padding:10px 12px;font:inherit;font-weight:400;background:var(--tiefe);color:var(--tx);border:2px solid #8a6455;border-radius:6px}
+::placeholder{color:#b3a094;opacity:1}
+textarea{min-height:130px}
+.meld{color:var(--gold);min-height:27px;margin:12px 0 4px;font-weight:600}
+footer{padding:28px var(--rand) calc(28px + env(safe-area-inset-bottom,0px));background:var(--tiefe)}
+footer>*{max-width:1280px;margin-inline:auto}
+#hblabs{padding:clamp(48px,7vw,90px) var(--rand);background:linear-gradient(var(--erde),var(--tiefe) 45%)}
+#hblabs>div{display:grid;justify-items:center;gap:20px;text-align:center}
+.logo{position:relative;width:min(92vw,520px);cursor:pointer;-webkit-mask:linear-gradient(#0000,#000 12%,#000 88%,#0000),linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 12%,#000 88%,#0000),linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask-composite:intersect;-webkit-tap-highlight-color:transparent}
+.logo img{width:100%}
+summary{min-height:48px;line-height:48px;font-size:21px;cursor:pointer}
+.vorschau{margin-top:16px;color:var(--mu);font-size:15px}
+
+@media (max-width:760px){
+.ziffern{width:88vw;top:22px}
+.mech{left:34%;width:min(64vw,42vh)}
+.tor{right:-2vw;width:min(52vw,34vh)}
+.boden{grid-template-columns:minmax(0,1fr);gap:12px;padding:28px var(--rand) 20px}
+.boden .kn{width:100%}
+.unter,#bunker>div,.schritte,.paar{grid-template-columns:minmax(0,1fr)}
+#trailer .bald{width:calc(100% + 2*var(--rand));max-width:none;margin-inline:calc(-1*var(--rand));border:0;box-shadow:0 -7px var(--gold),0 7px var(--gold)}
+#bunker{padding-bottom:56px}
+.bunkerbild{margin-inline:calc(-1*var(--rand))}
+.halle{min-height:790px!important;background:url(halle.webp) 50% 0/auto 1020px no-repeat}
+.halle .kn{width:100%}
+.halle img{left:50%;width:min(74vw,310px);bottom:92px}.halle .holo{left:50%;width:min(86vw,350px);bottom:72px}
+form{grid-template-columns:minmax(0,1fr)}form .kn{width:100%}.zeiten button{font-size:min(3.4vw,17px);letter-spacing:-.02em;padding:0 1px;white-space:nowrap}.paar .leise{overflow-wrap:anywhere}
+}
+@media (max-width:340px){.kn.zwei{font-size:18px;padding:0 6px}}
+@media (max-width:760px) and (max-height:600px){#start{min-height:560px}.boden p{font-size:16px}.mech{width:52vw}.tor{width:40vw}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kn,.zeiten::before{transition:none}}
+.beta{margin:8px 0 0;text-align:center;font-weight:700;letter-spacing:.04em;color:#ffc766}.dc{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:#ffc766}
+.count{margin:4px 0 0;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+/* Balken: Licht läuft von der Mitte in beiden Rillen nach außen, der Kern pulst mit (Harry, 29.12.) */
+.strich i::before,.strich i::after{content:"";position:absolute;top:39%;height:22%;width:41%;opacity:0;mix-blend-mode:screen;background:linear-gradient(90deg,#ffb34700,#ffb347,#fff3d0,#ffb34700) -52% 0/34% 30% no-repeat,linear-gradient(90deg,#ffb34700,#ffb347,#fff3d0,#ffb34700) -52% 100%/34% 30% no-repeat}
+.strich i::before{right:55%;scale:-1 1}.strich i::after{left:55%}
+.lebt .strich i::before,.lebt .strich i::after{opacity:1;animation:strom 2.4s linear infinite}
+.lebt .strich b{animation:kern 2.4s ease-in-out infinite}
+@keyframes strom{to{background-position:152% 0,152% 100%}}
+@keyframes kern{0%,100%{opacity:.5;scale:.85}12%{opacity:1;scale:1.2}}
+#bilder img{cursor:zoom-in}#gross{margin:auto;padding:0;border:0;background:none;max-width:100vw;max-height:100dvh;overflow:visible}#gross::backdrop{background:#000d}#gross img{display:block;width:auto;height:auto;max-width:94vw;max-height:92dvh;cursor:zoom-out}#gross button{position:fixed;top:12px;right:12px;width:48px;height:48px;border:2px solid #ffc766;border-radius:50%;background:#1d1b18;color:#fff;font-size:20px;cursor:pointer}
+/* Logo eingebaut: sitzt wie die Spielbilder im Rostrahmen, warmes Licht von oben (Harry, 29.12.) */
+.logo{box-sizing:border-box;width:min(86vw,440px);margin-inline:auto;border:14px solid var(--gold);border-image:url(rost-rahmen.webp) 38/24px stretch;box-shadow:0 0 70px 6px #ffb34733,0 14px 34px #000c;background:#141c24;-webkit-mask:none;mask:none}
+.logo img{display:block}
+.logo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 50% -8%,#ffb34766,#ffb34700 62%),linear-gradient(#0000 70%,#0006);box-shadow:inset 0 0 34px 10px #0009}
+/* 12:21 bleibt frei: Uhr oben, Roboter und (weiter hinten) Boss samt Portal darunter, alles nach der Höhe des Bildes bemessen (Harry, 29.12.) */
+.zeit{container-type:size;isolation:isolate}
+.zeit .ziffern{z-index:3;top:10%;width:min(84cqw,66cqh,1000px);filter:drop-shadow(0 0 2px #fff3d6) drop-shadow(0 2px 6px #0008)}
+.zeit .mech{z-index:2;bottom:5%;left:50%;width:min(58cqh,58cqw)}
+.zeit .tor{width:min(22cqh,30cqw)}
+.zeit .feuer{position:absolute;z-index:3;pointer-events:none}
+html:not(.lebt) .zeit .feuer{display:none}
+.lebt .zeit .ziffern.brennt{animation:glut 1.3s ease-in-out infinite alternate}
+@keyframes glut{from{filter:drop-shadow(0 0 1px #ffd98a) drop-shadow(0 0 5px #ff6a10aa)}to{filter:drop-shadow(0 0 1px #fff0c0) drop-shadow(0 0 11px #ff6a10cc)}}
+.lebt .zeit.dunkel .ziffern.brennt{animation-name:glutblau}
+@keyframes glutblau{from{filter:drop-shadow(0 0 4px #3fd2ff)}to{filter:drop-shadow(0 0 18px #1c8cff)}}
+/* Roboter fährt beim Start einmal von links ins Bild, danach steht er (Harry, 29.12.) */
+.lebt .zeit .mech{animation:einfahrt 2.2s .3s cubic-bezier(.15,.6,.25,1) both}
+.lebt .zeit .mech.kopf{animation:einfahrt 2.2s .3s cubic-bezier(.15,.6,.25,1) both,blick 19s linear infinite}
+@keyframes einfahrt{from{translate:calc(-50% - 78cqw) 0}}
+/* Portal reißt auf, kurz nachdem der Roboter steht. Drehpunkt links, weil das Tor um die halbe Breite versetzt sitzt (Harry, 29.12.) */
+.zeit .tor{transform-origin:0 50%}
+.lebt .zeit .tor{animation:auftauchen 1.1s 1.7s cubic-bezier(.2,.8,.3,1) both}
+.lebt .zeit .schein{animation:scheinan 1.1s 1.7s both}
+@keyframes auftauchen{0%{scale:0;opacity:0;filter:brightness(3)}45%{scale:1.2;opacity:1;filter:brightness(1.8)}70%{scale:.93;filter:none}100%{scale:1}}
+@keyframes scheinan{from{opacity:0}}
+/* Letztes Bild: keine Portale; der rostige Roboter fährt bis zur Mitte und zeigt ein Hologramm mit wechselnden Meldungen (Harry, 29.12.) */
+.zeit .tor,.zeit .schein{display:none}
+/* Antike und Imperien: Ausschnitt tiefer, damit auch bei breitem Fenster der Boden vor den Häusern zu sehen ist (gleicher Wert in luftMalen); Ketten sitzen in diesen Bildern höher, darum etwas absenken (Harry, 29.12.) */
+.zeit:nth-of-type(2)>.welt,.zeit:nth-of-type(3)>.welt{object-position:50% 80%}
+.zeit:nth-of-type(2)>.mech,.zeit:nth-of-type(3)>.mech{bottom:calc(5% - min(58cqh,58cqw)*.0176)}
+.gast{position:absolute;z-index:2;bottom:5%;left:50%;width:min(58cqh,58cqw);translate:-50% 0}
+.gast img{display:block;width:100%;height:auto}
+.blase{position:absolute;left:50%;bottom:calc(100% - 6px);translate:-50% 0;transform-origin:50% 100%;margin:0;padding:5px 12px;min-width:8em;min-height:calc(1.3em + 12px);max-width:94cqw;overflow:hidden;white-space:nowrap;text-align:center;font:700 clamp(11px,3.2cqw,17px)/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#c9f8ff;text-shadow:0 0 6px #35d9ff;background:repeating-linear-gradient(#35d9ff30 0 2px,#35d9ff12 2px 4px),#06202acc;border:1px solid #6fe6ffaa;border-radius:3px;box-shadow:0 0 14px #35d9ff77,inset 0 0 10px #35d9ff44}
+.lebt .blase::after{content:"\258C";animation:zeiger 1s steps(1) infinite}
+.lebt .zeit.dunkel.faehrt .gast{animation:einfahrt 2.2s cubic-bezier(.15,.6,.25,1) both}
+.lebt .zeit.dunkel.faehrt .blase{animation:sagen .3s 2.3s both,flimmern 5s 2.7s infinite}
+@keyframes sagen{from{opacity:0;scale:1 .05}}
+@keyframes flimmern{0%,91%,96%,100%{opacity:1}93%{opacity:.55}98%{opacity:.8}}
+@keyframes zeiger{50%{opacity:0}}
+/* Kettenstaub wie im Spiel: weiche helle Wolken hinter den Ketten, gemalt auf ein Feld je Bild */
+.gast{transform-origin:50% 97%}
+.gast .kette{position:absolute;inset:0;width:100%;height:100%}
+.zeit>.staub{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.paar{grid-template-columns:1fr}.mail{display:inline-flex;align-items:center;min-height:48px;color:var(--strom);font-weight:600;overflow-wrap:anywhere}
+#trailer .bald{box-sizing:border-box;display:grid;place-items:center;font:700 clamp(30px,8vw,56px)/1.1 var(--schmal);color:var(--tx);background:radial-gradient(closest-side,#3a2a17,#000)!important}
+.frei{font-weight:700;color:#ffc766}
+</style></head><body>
+<a class="sprung" href="#spielen">Direkt zum Spiel</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="z1"><path d="M24 0V88M-2 107H50"/><path d="M11 0L-6 15V38L11 27Z" fill="currentColor" stroke="none"/></g>
+<path id="z2" d="M2 13H50L63 26V48L50 60H28L15 72V88M2 107H78"/>
+<symbol id="uhr" viewBox="-8 0 372 120"><use href="#z1"/><use href="#z2" x="66"/><path d="M179 22V48M179 72V98"/><use href="#z2" x="212"/><use href="#z1" x="306"/></symbol>
+</defs></svg>
+<main>
+<section id="start" aria-label="12:21">
+<nav aria-label="Seite"><a href="#trailer">Trailer</a><a href="#spielen">Spielen</a><a href="#melden">Melden</a><a class="sprache" id="sprache" href="en.html" hreflang="en" aria-label="DE EN: Switch to English"><span>DE</span><span>EN</span></a></nav>
+<div class="bild" id="bild">
+<h1 class="weg">12:21</h1>
+<div class="zeit" style="--h:#84cbe9"><img class="welt" src="welt1.webp" alt="" fetchpriority="high"><div class="dunst"></div><svg class="ziffern" style="--f:#8f3d1d;color:#8f3d1d" viewBox="-8 0 372 120" aria-hidden="true"><use href="#uhr"/></svg><div class="tor"><img class="portal" src="portal.webp" alt=""></div><img class="mech" src="mech1g.webp" width="596" height="560" alt="Dein rostiger Kampfroboter"></div>
+<div class="zeit" style="--h:#adbbbc"><img class="welt" data-src="welt2.webp" alt=""><div class="dunst"></div><svg class="ziffern" style="--f:#3a4526;color:#3a4526" viewBox="-8 0 372 120" aria-hidden="true"><use href="#uhr"/></svg><div class="tor"><img class="portal" src="portal.webp" alt=""></div><img class="mech" data-src="mech2.webp" width="596" height="560" alt=""></div>
+<div class="zeit" style="--h:#9eccdc"><img class="welt" data-src="welt3.webp" alt=""><div class="dunst"></div><svg class="ziffern" style="--f:#a11c22;color:#a11c22" viewBox="-8 0 372 120" aria-hidden="true"><use href="#uhr"/></svg><div class="tor"><img class="portal" src="portal.webp" alt=""></div><img class="mech" data-src="mech3.webp" width="596" height="560" alt=""></div>
+<div class="zeit dunkel" style="--h:#141312"><svg class="ziffern" style="--f:#d6fbff;color:#d6fbff" viewBox="-8 0 372 120" aria-hidden="true"><use href="#uhr"/></svg><div class="tor"><img class="portal" src="portal.webp" alt=""></div><div class="gast"><img src="mech1g.webp" width="596" height="560" alt="" loading="lazy"><p class="blase" aria-hidden="true">ZEITSPRUNG ERKANNT.</p></div></div>
+<svg class="riss" id="riss" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline/><polyline/></svg>
+</div>
+<div class="boden">
+<div class="zeiten" role="group" aria-label="Zeit wählen"><button type="button" aria-pressed="true" data-text="Steinzeit &amp; Tauschhandel. Boss: Alpha-Schamane">Steinzeit</button><button type="button" aria-pressed="false" data-text="Antike &amp; Bronzezeit. Boss: noch unbekannt">Antike</button><button type="button" aria-pressed="false" data-text="Münzprägung &amp; Imperien. Boss: noch unbekannt">Imperien</button><button type="button" aria-pressed="false" data-text="Das findest du im Spiel heraus.">Und dann?</button></div>
+<p>Zieh den Riss durch die Zeit. Dein Kampfroboter kommt mit und wird dabei immer stärker.</p>
+<a class="kn" href="#spielen">Bald spielen</a>
+<p class="beta">Closed Beta</p>
+<p class="count" id="count"></p>
+<script>{const z=new Date("2027-01-01T12:21:00+01:00"),e=document.getElementById("count"),t=()=>{const en=document.documentElement.lang==="en",r=Math.max(0,Math.ceil((z-Date.now())/1000)),d=r/86400|0,h=String((r%86400)/3600|0).padStart(2,"0"),m=String((r%3600)/60|0).padStart(2,"0"),x=String(r%60).padStart(2,"0");e.textContent=r?(en?"Closed Beta starts in ":"Closed Beta startet in ")+d+(en?(d===1?" day ":" days "):(d===1?" Tag ":" Tagen "))+h+":"+m+":"+x:(en?"Closed Beta starts now":"Closed Beta startet jetzt")};t();setInterval(t,1000)}</script>
+</div>
+<p class="weg" id="ansage" aria-live="polite"></p>
+</section>
+
+<div class="strich" aria-hidden="true"><b></b><i></i></div>
+<section id="trailer">
+<div class="bald">Coming soon</div>
+<div class="unter"><h2>Oben wird gekämpft</h2>
+<div><p>Dein Roboter fährt und schießt allein. Du gibst ihm neue Teile und Waffen und entscheidest, was er als Nächstes bekommt.</p></div></div>
+</section>
+
+<section id="bilder"><h2>So sieht das Spiel aus</h2>
+<ul tabindex="0" aria-label="Bilder aus dem Spiel, zum Wischen">
+<li><img src="spiel-kampf-de.webp" data-bild="spiel-kampf" alt="Ein Kampf in der Steinzeit: Der kleine Roboter schießt auf ein großes Luftschiff mit Hörnern" width="640" height="1247" loading="lazy"><h3>Kampf</h3><p>Du musst nichts drücken. Dein Roboter schießt allein und setzt auch seine Fähigkeiten selbst ein.</p></li>
+<li><img src="spiel-werkstatt-de.webp" data-bild="spiel-werkstatt" alt="Die Werkstatt: Roboterarme schweißen am Kampfroboter, darunter seine zwölf Teile" width="640" height="1247" loading="lazy"><h3>Werkstatt</h3><p>Hier baust du ihn aus. Zwölf Teile machen ihn stärker, vom Stahlrahmen bis zum Reaktor.</p></li>
+<li><img src="spiel-tech-de.webp" data-bild="spiel-tech" alt="Der Forschungsbaum mit runden Metallplatten, die durch Leitungen verbunden sind" width="640" height="1247" loading="lazy"><h3>Forschung</h3><p>Du entscheidest, was zuerst besser wird: Angriff, Leben, Geld oder der Bunker.</p></li>
+<li><img src="spiel-hoehle-de.webp" data-bild="spiel-hoehle" alt="Eine Höhle voller Mammutknochen, der Roboter kämpft im Schein der Feuer" width="640" height="1247" loading="lazy"><h3>Höhlen</h3><p>Ab dem dritten Zeitalter fährt er auch in Höhlen. Dort kämpft er um Baupläne.</p></li>
+</ul></section>
+
+<div class="strich" aria-hidden="true"><b></b><i></i></div>
+<section id="bunker"><div>
+<div class="bunkerbild"><img src="bunker.webp" alt="Unter der Erde: ein Bunker mit Lampe, Regalen und deiner Familie auf dem Sofa" width="900" height="960" loading="lazy"></div>
+<div><h2>Unten bist du bei deiner Familie</h2>
+<p>Um 12:21 ist die Zeit gerissen. Seitdem kommen Kampfmaschinen durch. Von hier aus schickst du deinen Roboter los. Solange er sie aufhält, seid ihr sicher.</p></div>
+</div></section>
+
+<section id="spielen">
+<div class="halle"><div class="text"><h2>Dein Roboter steht bereit</h2>
+<p>Er ist rostig, aber er fährt. Du musst nichts herunterladen.</p>
+<p class="frei">Am 1.1.2027 um 12:21 geht’s los, dann bekommst du hier den Link zum Zocken.</p></div>
+<i class="holo" aria-hidden="true"></i><img class="steht" src="mech1.webp" alt="" loading="lazy"></div>
+<div class="schritte">
+<div><h3>Leg es auf deinen Startbildschirm</h3><p style="margin-top:8px">Mach das vor dem ersten Spielen und öffne es dann immer dort. Sonst fängst du vielleicht noch einmal von vorn an.</p></div>
+<div><h3>iPhone</h3><ol><li>Spiel in Safari öffnen.</li><li>Auf „Teilen“ tippen (eventuell hinter „···“).</li><li>„Zum Home-Bildschirm“ wählen.</li></ol></div>
+<div><h3>Android</h3><ol><li>Spiel in Chrome öffnen.</li><li>Auf das Menü ⋮ tippen.</li><li>„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</li></ol></div>
+</div></section>
+
+<div class="strich" aria-hidden="true"><b></b><i></i></div>
+<section id="melden"><div class="paar">
+<div><h2>Fehler oder Idee melden</h2>
+<p>Schreib uns eine Mail. Gut zu wissen sind dein Gerät und die Spielversion, sie steht im Spiel.</p>
+<p><a class="mail" href="mailto:1221game.hblabs@gmail.com">1221game.hblabs@gmail.com</a></p></div>
+</div></section>
+<div class="strich" aria-hidden="true"><b></b><i></i></div>
+<section id="hblabs"><div>
+<div class="logo"><img src="hblabs.svg" alt="Logo von HB Labs" width="512" height="512" loading="lazy"></div>
+<p>12:21 ist ein Spiel von HB Labs.</p>
+<p><a class="dc" href="https://discord.gg/TxuxH5SZh" target="_blank" rel="noopener">Komm in unseren Discord</a></p>
+</div></section>
+</main>
+<footer>
+<details><summary>Impressum</summary><div class="nur" lang="de"><p>Harry Banmann<br>Ströbling 22<br>72574 Bad Urach</p><p>E-Mail: <a href="mailto:1221game.hblabs@gmail.com">1221game.hblabs@gmail.com</a></p><p>12:21 ist ein Spiel von HB Labs.</p></div><div class="nur" lang="en"><p>This is a translation for your convenience. The German version applies.</p><p>Harry Banmann<br>Ströbling 22<br>72574 Bad Urach</p><p>Email: <a href="mailto:1221game.hblabs@gmail.com">1221game.hblabs@gmail.com</a></p><p>12:21 is a game by HB Labs.</p></div></details>
+<details><summary>Datenschutz</summary><div class="nur" lang="de"><h3>Wer ist verantwortlich?</h3><p>Harry Banmann<br>Ströbling 22<br>72574 Bad Urach<br>E-Mail: <a href="mailto:1221game.hblabs@gmail.com">1221game.hblabs@gmail.com</a></p><h3>Kurz gesagt</h3><p>Diese Seite und das Spiel laufen ohne Werbung und ohne Auswertung deines Verhaltens. Du brauchst kein Konto.</p><h3>Wenn du diese Seite oder das Spiel öffnest</h3><p>Beide liegen bei GitHub Pages (GitHub, USA). GitHub sieht dabei technisch deine IP-Adresse und kann sie zur Sicherheit speichern. Schriften und Bilder werden nicht von anderen Firmen geladen. Schaltest du die Sprache um, merkt sich dein Browser diese Wahl auf deinem Gerät.</p><h3>Dein Spielstand</h3><p>Spielstand und Einstellungen liegen auf deinem Gerät, im Speicher deines Browsers. Löschst du dort die Website-Daten, ist der Spielstand weg.</p><h3>Rangliste, nur wenn du mitmachst</h3><p>Wir speichern Spielername, Power, Avatar-Nummer und eine zufällige Kennung bei Supabase (Region: West EU, Irland, eu-west-1). Dabei wird technisch auch deine IP-Adresse verarbeitet. Name, Power und Avatar sehen alle, die mitmachen. Nimm deshalb nicht deinen echten Namen. Du kannst deinen Eintrag in der Rangliste löschen.</p><h3>Wenn du uns schreibst</h3><p>Wir nutzen deine Adresse und deinen Text nur, um dir zu antworten und Fehler zu beheben. Das Postfach liegt bei Google (Gmail).</p><h3>Discord</h3><p>Der Link führt zu Discord. Dort gelten die Datenschutz-Regeln von Discord.</p><h3>Warum wir das dürfen</h3>
+<p>Seite und Spiel ausliefern und schützen, deine Mail beantworten: Das brauchen wir, damit alles läuft und wir dir helfen können. Das ist unser berechtigtes Interesse (Art. 6 Abs. 1 Buchstabe f DSGVO).</p>
+<p>Rangliste: nur mit deiner Zustimmung (Art. 6 Abs. 1 Buchstabe a DSGVO). Ohne sie wird nichts dorthin gesendet.</p>
+<p>Spielstand, Einstellungen und Sprache auf deinem Gerät speichern: Das ist nötig, damit Seite und Spiel so funktionieren, wie du es möchtest (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<h3>Deine Rechte</h3><p>Du kannst fragen, was wir über dich gespeichert haben, es berichtigen oder löschen lassen, der Nutzung widersprechen, sie einschränken lassen und deine Daten mitnehmen. Eine Zustimmung kannst du jederzeit zurücknehmen. Du kannst dich bei einer Datenschutz-Behörde beschweren.</p><p>Stand: 29.12.2026</p></div><div class="nur" lang="en"><p>This is a translation for your convenience. The German version applies.</p><h3>Who is responsible?</h3><p>Harry Banmann<br>Ströbling 22<br>72574 Bad Urach<br>Email: <a href="mailto:1221game.hblabs@gmail.com">1221game.hblabs@gmail.com</a></p><h3>In short</h3><p>This site and the game have no ads and do not analyze your behavior. You don’t need an account.</p><h3>When you open this site or the game</h3><p>Both are hosted on GitHub Pages (GitHub, USA). GitHub sees your IP address for technical reasons and may store it for security. No fonts or images are loaded from other companies. If you switch the language, your browser remembers that choice on your device.</p><h3>Your saved game</h3><p>Your progress and settings are kept on your device, in your browser’s storage. If you delete the website data there, your saved game is gone.</p><h3>Leaderboard, only if you take part</h3><p>We store your player name, power, avatar number and a random ID with Supabase (region: West EU, Ireland, eu-west-1). Your IP address is also processed for technical reasons. Everyone who takes part can see your name, power and avatar, so please don’t use your real name. You can delete your entry in the leaderboard.</p><h3>When you write to us</h3><p>We use your address and message only to reply and to fix bugs. The mailbox is hosted by Google (Gmail).</p><h3>Discord</h3><p>The link takes you to Discord. Discord’s privacy rules apply there.</p><h3>Why we are allowed to do this</h3>
+<p>Delivering and protecting the site and the game, and answering your email: we need this so that everything works and we can help you. This is our legitimate interest (Art. 6(1)(f) GDPR).</p>
+<p>Leaderboard: only with your consent (Art. 6(1)(a) GDPR). Without it, nothing is sent there.</p>
+<p>Storing your saved game, settings and language on your device: this is necessary for the site and the game to work the way you want (Section 25(2) no. 2 TDDDG, a German law).</p>
+<h3>Your rights</h3><p>You can ask what we have stored about you, have it corrected or deleted, object to its use, have its use restricted and take your data with you. You can withdraw your consent at any time. You can complain to a data protection authority.</p><p>Last updated: 29 December 2026</p></div></details>
+<button type="button" class="kn zwei" id="halt">Bewegung anhalten</button>
+</footer>
+<script>{
+const $=i=>document.getElementById(i);
+// Sprache: beide Fassungen stehen in der Seite. Gespeicherte Wahl, sonst Browsersprache. Suchmaschinen bekommen jede Adresse unverändert.
+const PAARE=[["Am 1.1.2027 um 12:21 geht’s los, dann bekommst du hier den Link zum Zocken.", "It all starts on January 1, 2027 at 12:21 (German time). That’s when you get the link to play, right here."], ["Bald spielen", "Play soon"], ["Schreib uns eine Mail. Gut zu wissen sind dein Gerät und die Spielversion, sie steht im Spiel.", "Send us an email. It helps to know your device and the game version, which you can find in the game."], ["ZEITSPRUNG ERKANNT.", "TIME JUMP DETECTED."], ["Steinzeit", "Stone Age"], ["Antike", "Antiquity"], ["Imperien", "Empires"], ["Und dann?", "What’s next?"], ["Steinzeit & Tauschhandel. Boss: Alpha-Schamane", "Stone Age & Barter. Boss: Alpha Shaman"], ["Boss: Alpha-Schamane", "Boss: Alpha Shaman"], ["Antike & Bronzezeit. Boss: noch unbekannt", "Antiquity & Bronze Age. Boss: still unknown"], ["Münzprägung & Imperien. Boss: noch unbekannt", "Coinage & Empires. Boss: still unknown"], ["Das findest du im Spiel heraus.", "Play the game to find out."], ["Direkt zum Spiel", "Skip to the game"], ["Seite", "Page"], ["Spielen", "Play"], ["Melden", "Feedback"], ["Zeit wählen", "Choose an era"], ["Zieh den Riss durch die Zeit. Dein Kampfroboter kommt mit und wird dabei immer stärker.", "Drag the Rift through time. Your battle robot comes along and keeps getting stronger."], ["Dein rostiger Kampfroboter", "Your rusty battle robot"], ["Jetzt spielen", "Play now"], ["Trailer: Kämpfe aus dem Spiel, ohne Ton", "Trailer: battles from the game, no sound"], ["Oben wird gekämpft", "Above ground, the battle is on"], ["Dein Roboter fährt und schießt allein. Du gibst ihm neue Teile und Waffen und entscheidest, was er als Nächstes bekommt.", "Your robot drives and fires on its own. You give it new parts and weapons, and you decide what it gets next."], ["Nachgestellte Kämpfe mit den Bildern des Spiels, ohne Ton.", "Staged battles with the game’s own artwork. No sound, captions in German."], ["Unter der Erde: ein Bunker mit Lampe, Regalen und deiner Familie auf dem Sofa", "Underground: a bunker with a lamp, shelves and your family on the sofa"], ["Unten bist du bei deiner Familie", "Down below, you’re with your family"], ["Um 12:21 ist die Zeit gerissen. Seitdem kommen Kampfmaschinen durch. Von hier aus schickst du deinen Roboter los. Solange er sie aufhält, seid ihr sicher.", "At 12:21, time tore open. War machines have been coming through ever since. From here, you send out your robot. As long as it holds them off, you’re all safe."], ["Dein Roboter steht bereit", "Your robot is ready"], ["Er ist rostig, aber er fährt. Du musst nichts herunterladen.", "It’s rusty, but it runs. There’s nothing to download."], ["Spiel öffnen", "Open the game"], ["Leg es auf deinen Startbildschirm", "Add it to your home screen"], ["Mach das vor dem ersten Spielen und öffne es dann immer dort. Sonst fängst du vielleicht noch einmal von vorn an.", "Do this before you play for the first time, then always open it from there. Otherwise you might have to start over."], ["Spiel in Safari öffnen.", "Open the game in Safari."], ["Auf „Teilen“ tippen (eventuell hinter „···“).", "Tap “Share” (it may be behind “···”)."], ["„Zum Home-Bildschirm“ wählen.", "Choose “Add to Home Screen”."], ["Spiel in Chrome öffnen.", "Open the game in Chrome."], ["Auf das Menü ⋮ tippen.", "Tap the ⋮ menu."], ["„App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.", "Choose “Install app” or “Add to Home screen”."], ["Fehler oder Idee melden", "Report a bug or share an idea"], ["Komm in unseren Discord", "Join our Discord"], ["Logo von HB Labs", "HB Labs logo"], ["12:21 ist ein Spiel von HB Labs.", "12:21 is a game by HB Labs."], ["Impressum", "Legal notice"], ["Datenschutz", "Privacy"], ["Platzhalter. [Name folgt]", "Placeholder. [Name to follow]"], ["[Anschrift folgt]", "[Address to follow]"], ["Kontakt: 1221game.hblabs@gmail.com", "Contact: 1221game.hblabs@gmail.com"], ["Platzhalter. Hier steht später, welche Daten wofür gespeichert werden, wo, wie lange und wie man sie löschen lässt. Der Text wird vor dem Start geprüft.", "Placeholder. This will explain which data is stored and why, where, for how long, and how to have it deleted. The text will be checked before launch."], ["Bewegung anhalten", "Pause motion"], ["Bewegung einschalten", "Turn motion on"], ["So sieht das Spiel aus", "This is what it looks like"], ["Bilder aus dem Spiel, zum Wischen", "Pictures from the game, swipe to browse"], ["Kampf", "Battle"], ["Werkstatt", "Workshop"], ["Forschung", "Research"], ["Höhlen", "Caves"], ["Du musst nichts drücken. Dein Roboter schießt allein und setzt auch seine Fähigkeiten selbst ein.", "There’s nothing to press. Your robot fires on its own and uses its abilities by itself, too."], ["Hier baust du ihn aus. Zwölf Teile machen ihn stärker, vom Stahlrahmen bis zum Reaktor.", "This is where you upgrade it. Twelve parts make it stronger, from the steel frame to the reactor."], ["Du entscheidest, was zuerst besser wird: Angriff, Leben, Geld oder der Bunker.", "You decide what improves first: attack, health, money or the bunker."], ["Ab dem dritten Zeitalter fährt er auch in Höhlen. Dort kämpft er um Baupläne.", "From the third era on, it also heads into caves. There it fights for blueprints."], ["Ein Kampf in der Steinzeit: Der kleine Roboter schießt auf ein großes Luftschiff mit Hörnern", "A Stone Age battle: the small robot shoots at a large horned airship"], ["Die Werkstatt: Roboterarme schweißen am Kampfroboter, darunter seine zwölf Teile", "The workshop: robot arms weld the battle robot, with its twelve parts below"], ["Der Forschungsbaum mit runden Metallplatten, die durch Leitungen verbunden sind", "The research tree: round metal plates connected by pipes"], ["Eine Höhle voller Mammutknochen, der Roboter kämpft im Schein der Feuer", "A cave full of mammoth bones, the robot fighting by firelight"]],wurzel=document.documentElement,ATTR=['alt','aria-label','placeholder','data-text'];
+const t=x=>wurzel.lang==='en'?PAARE.find(p=>p[0]===x)?.[1]??x:x;
+const sprich=neu=>{if(neu===wurzel.lang)return;const k=new Map(PAARE.map(([d,e])=>neu==='en'?[d,e]:[e,d])),w=x=>k.get(x.trim());
+const lauf=document.createTreeWalker(wurzel,NodeFilter.SHOW_TEXT,n=>n.parentNode.matches('script,style')?2:1);
+while(lauf.nextNode()){const n=lauf.currentNode,x=w(n.data);if(x)n.data=n.data.replace(n.data.trim(),()=>x)}
+for(const a of ATTR)for(const e of document.querySelectorAll(`[${a}]`)){const x=w(e.getAttribute(a));if(x)e.setAttribute(a,x)}
+wurzel.lang=neu;for(const b of document.querySelectorAll('[data-bild]'))b.src=`${b.dataset.bild}-${neu}.webp`;const s=$('sprache'),z=neu==='de'?'en':'de';s.hreflang=z;s.href=z==='en'?'en.html':'index.html';s.setAttribute('aria-label',z==='en'?'DE EN: Switch to English':'DE EN: Auf Deutsch umschalten')};
+let wahl=null;try{wahl=localStorage.getItem('website-sprache')}catch{}
+if(wahl==='de'||wahl==='en')sprich(wahl);
+else if(!false&&!/bot|crawl|spider|facebookexternalhit|whatsapp/i.test(navigator.userAgent))sprich(/^de\b/i.test(navigator.language)?'de':'en');
+$('sprache').onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const neu=wurzel.lang==='de'?'en':'de';sprich(neu);try{localStorage.setItem('website-sprache',neu)}catch{}};
+
+// Zeitriss: v=0 erste Zeit, 1 zweite, 2 dritte, 3 offen. Dazwischen liegt der Riss im Bild.
+const bild=$('bild'),zeiten=[...bild.querySelectorAll('.zeit')],linien=$('riss').children,knoepfe=[...document.querySelectorAll('.zeiten button')],ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+const ZACKEN=[[0,0],[9,1.8],[16,-1.2],[27,1.4],[35,-1.6],[47,1],[55,-2],[66,1.7],[74,-.8],[86,1.6],[100,0]];
+let v=0,lauf=0;
+const hole=i=>zeiten[i]?.querySelectorAll('img[data-src]').forEach(b=>{b.src=b.dataset.src;b.removeAttribute('data-src')});
+const setze=x=>{v=Math.max(0,Math.min(3,x));const s=innerWidth<=760?17:7,r=s+3;let offen='';
+zeiten.forEach((z,i)=>{if(!i)return;const p=Math.max(0,Math.min(1,v-i+1)),mitte=100+r-p*(100+2*r),pkt=ZACKEN.map(([y,j])=>[mitte+s*(1-y/50)+j,y]);
+z.style.clipPath=p===1?'none':`polygon(${pkt.map(([a,b])=>a+'% '+b+'%').join()},120% 100%,120% 0)`;
+if(p>0)hole(i);if(p>0&&p<1)offen=pkt.join(' ')});
+for(const l of linien)l.setAttribute('points',offen);
+const n=Math.round(v);knoepfe[0].parentNode.style.setProperty('--v',n);bild.riss={v,pkt:offen&&offen.split(' ').map(p=>p.split(',').map(Number))};knoepfe.forEach((k,i)=>k.setAttribute('aria-pressed',i===n))};
+const fahre=(ziel,ms)=>{const nr=++lauf,von=v;if(ruhig.matches)return setze(ziel);const t0=performance.now();
+const f=t=>{if(nr!==lauf)return;const q=Math.min(1,Math.max(0,(t-t0)/ms));setze(von+(ziel-von)*(1-(1-q)**4));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+knoepfe.forEach((k,i)=>k.onclick=()=>{hole(i);fahre(i,900);$('ansage').textContent=k.dataset.text});
+let zug=null;
+bild.addEventListener('pointerdown',e=>{if(e.target.closest('a')||e.button)return;lauf++;zug={x:e.clientX,y:e.clientY,v};bild.setPointerCapture(e.pointerId);hole(1);hole(2);hole(3)});
+bild.addEventListener('pointermove',e=>{if(zug)setze(zug.v-(e.clientX-zug.x)/bild.clientWidth)});
+bild.addEventListener('pointerup',e=>{if(zug&&Math.hypot(e.clientX-zug.x,e.clientY-zug.y)<7){const b=bild.getBoundingClientRect();bild.dispatchEvent(new CustomEvent('tippen',{detail:{x:e.clientX-b.left,y:e.clientY-b.top}}))}});
+for(const t of ['pointerup','pointercancel'])bild.addEventListener(t,()=>zug=null);
+addEventListener('resize',()=>setze(v));
+// Erst wenn das Startbild steht, kommt die zweite Zeit nach und reißt einmal bis in die Mitte auf
+addEventListener('load',()=>{const f=document.querySelector('#trailer .bald');f.poster=f.dataset.poster;hole(1);
+Promise.allSettled([...zeiten[1].querySelectorAll('img')].map(b=>b.decode())).then(()=>{if(!lauf)fahre(.5,1100);hole(2);leben()})});
+function leben(){
+// Leben auf der Seite. Startet erst, wenn das Startbild steht; ruht außerhalb des Bildschirms und bei „Weniger Bewegung“.
+{
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)'),bild=document.getElementById('bild'),R=Math.random,PI=Math.PI;
+// Roboter 1 im Startbild: eigene Fassung, so groß wie 2 und 3 (mech1-gleich.py)
+const MECH1G={"kopf": [[21.62, -44.16], [77.1, -44.16], [77.1, 33.44], [69.86, 35.14], [55.12, 34.57], [41.71, 31.43], [36.89, 28.01], [34.21, 24.02], [21.62, 10.61]], "loch": [[21.62, -44.16], [77.1, -44.16], [77.1, 30.86], [69.86, 32.58], [55.12, 32.01], [41.71, 28.87], [36.89, 25.44], [34.21, 21.45], [21.62, 10.61]], "dreh": "53.77% 32.86%"};
+const MECH=[{"kopf": [[22.32, -34.82], [74.03, -34.82], [74.03, 37.5], [67.28, 39.09], [53.54, 38.56], [41.05, 35.63], [36.55, 32.44], [34.06, 28.72], [22.32, 16.23]], "loch": [[22.32, -34.82], [74.03, -34.82], [74.03, 35.1], [67.28, 36.7], [53.54, 36.17], [41.05, 33.24], [36.55, 30.05], [34.06, 26.33], [22.32, 16.23]], "dreh": "52.29% 36.96%"}, {"kopf": [[21.21, -34.82], [71.91, -34.82], [71.91, 36.08], [65.3, 37.64], [51.83, 37.12], [39.58, 34.25], [35.17, 31.13], [32.73, 27.48], [21.21, 15.23]], "loch": [[21.21, -34.82], [71.91, -34.82], [71.91, 33.73], [65.3, 35.3], [51.83, 34.78], [39.58, 31.91], [35.17, 28.78], [32.73, 25.13], [21.21, 15.23]], "dreh": "50.6% 35.56%"}, {"kopf": [[21.11, -34.82], [71.71, -34.82], [71.71, 35.94], [65.11, 37.51], [51.67, 36.99], [39.44, 34.12], [35.04, 31.0], [32.6, 27.36], [21.11, 15.13]], "loch": [[21.11, -34.82], [71.71, -34.82], [71.71, 33.6], [65.11, 35.16], [51.67, 34.64], [39.44, 31.78], [35.04, 28.66], [32.6, 25.02], [21.11, 15.13]], "dreh": "50.44% 35.42%"}];
+const klar=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+const zurueck=u=>1+2.7*(u-1)**3+1.7*(u-1)**2; // Aufgehen mit Überschwingen, wie im Spiel
+let an=false,lauf=0,zuletzt=0,takt=0,T=0,schub=0,wandel=9,flacker=.8,fein=1,langsam=0;
+const sicht=new Set(),szenen=[];
+
+/* ---------- Rotes Portal: Shader und Teilchen aus dem Spiel (buehne/index.html, wirbel) ---------- */
+const PW=innerWidth>760?360:300,PH=PW*22/15;let gl,glb,ut;
+function wirbelBild(){
+ if(gl===undefined){glb=document.createElement('canvas');glb.width=PW;glb.height=PH;gl=glb.getContext('webgl',{premultipliedAlpha:true});
+  if(gl){const g=gl,pr=g.createProgram();for(const [typ,q] of [[g.VERTEX_SHADER,'attribute vec2 v;varying vec2 p;void main(){p=v*1.5;gl_Position=vec4(v,0.,1.);}'],[g.FRAGMENT_SHADER,`precision highp float;varying vec2 p;uniform float t;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float f(vec2 q){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(q);q=q*2.03+17.;a*=.5;}return s;}
+vec2 k(float a){return vec2(cos(a),sin(a));}
+void main(){float r=length(p),a=atan(p.y,p.x),l=log(r+.06);
+ float d=r-1.+(f(k(a-t*.9)*3.2+t*.7)-.47)*.34;
+ float n1=f(k(a+l*2.6-t*1.7)*2.1+vec2(0.,r*3.2+t*.8)),n2=f(k(a+l*4.2-t*3.1)*3.4+vec2(r*6.+t*2.,5.));
+ float in_=1.-smoothstep(-.04,.08,d),arme=pow(smoothstep(.34,.78,n1),1.6)*smoothstep(.06,.75,r),fein=pow(smoothstep(.45,.82,n2),2.)*smoothstep(.15,.9,r);
+ vec3 c=vec3(.07,0.,.02)*in_+(vec3(.85,.05,.04)*arme*1.25+vec3(1.,.45,.2)*fein*.8*(.3+arme))*in_;
+ float rand_=exp(-abs(d)*13.),heiss=exp(-abs(d)*42.)*(.55+.9*n2);
+ c+=vec3(1.,.13,.05)*rand_*1.25+vec3(1.,.72,.45)*heiss;
+ float z=pow(f(k(a+l*3.4-t*2.4)*5.+vec2(r*2.-t*1.6,9.)),3.)*exp(-max(d,0.)*3.4)*smoothstep(0.,.12,d);
+ c+=vec3(1.,.16,.07)*z*3.6;
+ c+=vec3(1.,.3,.12)*exp(-r*r*55.)*(.45+.2*sin(t*5.));
+ c*=smoothstep(1.5,1.28,r);c=min(c,1.);
+ gl_FragColor=vec4(c,max(in_*.95,max(c.r,max(c.g,c.b))));}`]]){const sh=g.createShader(typ);g.shaderSource(sh,q);g.compileShader(sh);if(!g.getShaderParameter(sh,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(sh));g.attachShader(pr,sh)}
+   g.linkProgram(pr);g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);const v=g.getAttribLocation(pr,'v');g.enableVertexAttribArray(v);g.vertexAttribPointer(v,2,g.FLOAT,false,0,0);ut=g.getUniformLocation(pr,'t')}
+  glb.addEventListener('webglcontextlost',()=>{gl=null;for(const p of tore)p.c.remove(),p.bild.style.opacity=''})}
+ if(!gl)return null;gl.uniform1f(ut,T%600);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return glb}
+function schein(c,x,y,r,farbe,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${farbe},${a})`);g.addColorStop(1,`rgba(${farbe},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+const zufall=(n,k)=>{const v=Math.sin(n*91.7+k*37.3)*43758.5;return v-Math.floor(v)};
+function portal(p,c0){const {k,w,h}=p,c=k,x=w/2,y=h/2,H=p.H,m=wandel<1.2?(wandel<.22?1-.6*klar(0,.22,wandel):.4+.6*zurueck((wandel-.22)/.98)):1,rx=H*.27*m,ry=H*.43*(.5+.5*m);
+ c.clearRect(0,0,w,h);
+ c.save();c.translate(x,y);c.scale(.62*m,1);schein(c,0,0,H*.7,'255,40,20',.42*flacker+.3*schub);c.restore();
+ c.drawImage(c0,x-rx*1.5,y-ry*1.5,rx*3,ry*3);
+ c.globalCompositeOperation='lighter';c.lineCap='round';
+ // Glut wird spiralförmig hineingesogen
+ const n=Math.round((34+40*schub)*fein);for(let i=0;i<n;i++){const q=(T*(.34+(i%7)*.045)+i*.1373)%1,a=i*2.4-q*3.8,r=1.75*(1-q)*(1-q)+.12,a2=a+.16/r*.6,r2=r*1.06+.03;c.globalAlpha=Math.sin(q*PI);c.strokeStyle=i%4?'#ff6a40':'#ffd9b0';c.lineWidth=(1+2.4*(1-q))*H/520;c.beginPath();c.moveTo(x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r);c.lineTo(x+Math.cos(a2)*rx*r2,y+Math.sin(a2)*ry*r2);c.stroke()}
+ // Blitze springen vom Rand
+ for(let b=0;b<(schub>.3?5:2);b++){const D=schub>.3?.4:.9,z0=T+b*.47,nr=Math.floor(z0/D),alt=z0-nr*D;if(alt>.16)continue;const s=nr+b*50,a=zufall(s,0)*PI*2,aus=b%2?-.55:.6;c.globalAlpha=1-alt/.16;for(const [br,f] of [[7,'rgba(255,48,32,.45)'],[3.4,'#ff5030'],[1.3,'#fff0e8']]){c.strokeStyle=f;c.lineWidth=br*H/420;c.beginPath();for(let j=0;j<7;j++){const r=1+aus*j/6,aj=a+(zufall(s,j+1)-.5)*.34+j*.05;c[j?'lineTo':'moveTo'](x+Math.cos(aj)*rx*r,y+Math.sin(aj)*ry*r)}c.stroke()}}
+ c.globalCompositeOperation='source-over';
+ // Staub löst sich vom Boden und wird mitgerissen
+ const bod=y+H*.46;for(let i=0;i<16*fein;i++){const q=(T*(.16+zufall(i,3)*.14)+zufall(i,1))%1,s=(i%2?1:-1)*(.35+zufall(i,2)*.55),u=q*q;c.globalAlpha=.75*Math.sin(q*PI);c.fillStyle=i%3?p.staub:'#2a1a12';const g=(1.5+3*zufall(i,4))*(1-.6*u)*H/420;c.beginPath();c.ellipse(x+s*H*.55*(1-u)+Math.sin(q*9+i)*H*.02,bod-(bod-y)*u,g*1.5,g,q*5+i,0,2*PI);c.fill()}
+ c.globalAlpha=1}
+const tore=[...bild.querySelectorAll('.tor')].map((tor,i)=>{const c=document.createElement('canvas');c.className='wirbel';c.setAttribute('aria-hidden','true');tor.prepend(c);const s=document.createElement('div');s.className='schein';tor.before(s);return{tor,c,k:c.getContext('2d'),s,bild:tor.querySelector('.portal'),boss:tor.querySelector('img:not(.portal)'),staub:['#6f7a3c','#7d7340','#b98d52','#5d7a96'][i]}});
+// Portal steht in allen Zeiten an derselben Stelle: der kleine Hügel der Steinzeit, als Punkt im Hintergrundbild (1800×1162, wie object-fit:cover 50% 45%) (Harry, 29.12.)
+function huegel(){for(const z of document.querySelectorAll('.zeit')){const tor=z.querySelector('.tor');if(!tor)continue;const W=z.clientWidth,H=z.clientHeight,m=Math.max(W/1800,H/1162),x=(W-1800*m)*.5+.64*1800*m;tor.style.cssText=`right:auto;left:${x}px;bottom:${H-((H-1162*m)*.45+.655*1162*m)}px;transform:translateX(-50%)`;if(z.classList.contains('dunkel')&&z.querySelector('.schein'))z.querySelector('.schein').style.left=x+'px'}}
+huegel();addEventListener('resize',huegel);
+function tormass(){const d=Math.min(devicePixelRatio||1,2);for(const p of tore){const b=p.bild.offsetWidth;p.H=b*4/3*.95;p.w=p.H*1.7;p.h=p.H*1.42;p.c.width=p.w*d;p.c.height=p.h*d;p.c.style.width=p.w+'px';p.c.style.height=p.h+'px';p.k.setTransform(d,0,0,d,0,0)}}
+const stoss=()=>{schub=1;wandel=0;for(const p of tore)p.boss?.animate([{transform:'none'},{transform:'scale(.72) translateY(4%)',filter:'brightness(.4)',offset:.2},{transform:'scale(1.09)',offset:.5},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,0,.2,1)'})};
+
+/* ---------- Luft über den Welten und das Leben am Riss ---------- */
+const flaeche=(eltern,klasse,vor)=>{const c=document.createElement('canvas');c.className=klasse;c.setAttribute('aria-hidden','true');vor?eltern.insertBefore(c,vor):eltern.append(c);return{c,k:c.getContext('2d')}};
+const mass=(f,max)=>{const d=Math.min(devicePixelRatio||1,max);f.w=f.c.offsetWidth;f.h=f.c.offsetHeight;f.c.width=f.w*d;f.c.height=f.h*d;f.k.setTransform(d,0,0,d,0,0)};
+// Bildpunkt (0..1) eines cover-Bildes auf der Fläche
+const lage=(f,bw,bh,px,py)=>{const m=Math.max(f.w/bw,f.h/bh);return(x,y)=>[(f.w-bw*m)*px+x*bw*m,(f.h-bh*m)*py+y*bh*m,m]};
+const zeiten=[...bild.querySelectorAll('.zeit')],luft=zeiten.slice(0,3).map(z=>flaeche(z,'luft',z.querySelector('.ziffern'))),vorn=flaeche(bild,'vorn'),welten=zeiten.map(z=>z.querySelector('.welt')),ziffern=zeiten.map(z=>z.querySelector('.ziffern')),mechs=[...document.querySelectorAll('.mech:not(.kette)')];
+let splitter=[],aeste=[],vAlt=0;
+const wolke=(c,x,y,r,a,f)=>{c.globalAlpha=a;schein(c,x,y,r,f,1);c.globalAlpha=1};
+function vogel(c,x,y,g,t){const f=Math.sin(t*7)*.5;c.beginPath();c.moveTo(x-g,y-g*f);c.quadraticCurveTo(x-g*.4,y-g*.35,x,y);c.quadraticCurveTo(x+g*.4,y-g*.35,x+g,y-g*f);c.stroke()}
+function luftMalen(i){const f=luft[i],c=f.k,L=lage(f,1800,1162,.5,[.45,.8,.8][i]),t=zuletzt/1000;c.clearRect(0,0,f.w,f.h);
+ if(i===0){// Nebel zieht durch den Wald, Rauch über dem Feuer, Vögel
+  for(let j=0;j<5;j++){const q=(t*.012+j*.2)%1,[x,y,m]=L(.2+q*.62,.42-.05*Math.sin(j*2.1));wolke(c,x,y,190*m*(1+.3*Math.sin(j)),.34*Math.sin(q*PI),'226,238,240')}
+  for(let j=0;j<9;j++){const q=(t*.11+j/9)%1,[x,y,m]=L(.976+.02*Math.sin(q*5+j)*q,.625-q*.2);wolke(c,x,y,(14+60*q)*m,.42*(1-q)*Math.min(1,q*8),'224,220,210')}
+  c.strokeStyle='#33434a';c.lineWidth=1.6;for(let j=0;j<5;j++){const q=(t*.022+j*.017+(j>2?.4:0))%1;vogel(c,(q*1.2-.1)*f.w,f.h*(.36+.03*Math.sin(j*3))-Math.sin(q*PI)*f.h*.06,5+j%3*1.6,t+j*.37)}}
+ else if(i===1){// Blütenblätter treiben über die Wiese
+  for(let j=0;j<22*fein;j++){const q=(t*(.035+zufall(j,1)*.03)+zufall(j,2))%1,x=(q*1.16-.08)*f.w,y=f.h*(.58+zufall(j,3)*.36)+Math.sin(t*1.3+j*2)*10-Math.sin(q*PI)*26,g=2+zufall(j,4)*2.6;c.save();c.translate(x,y);c.rotate(t*1.4+j);c.scale(1,.35+.65*Math.abs(Math.sin(t*1.9+j)));c.fillStyle=['#fff6e2','#ffd34f','#9cc3ea'][j%3];c.beginPath();c.ellipse(0,0,g*1.5,g,0,0,7);c.fill();c.restore()}}
+ else{// Sand weht in Böen
+  const boe=.45+.55*klar(-.2,.8,Math.sin(t*.5)+.4*Math.sin(t*1.3));c.lineCap='round';for(let j=0;j<46*fein;j++){const v=.12+zufall(j,1)*.2,q=(t*v+zufall(j,2))%1,x=(q*1.2-.1)*f.w,y=f.h*(.6+zufall(j,3)*.38)+Math.sin(t*2+j)*5;c.globalAlpha=boe*.6*Math.sin(q*PI);c.strokeStyle=j%3?'#f6dba0':'#b98a4e';c.lineWidth=1+zufall(j,4)*1.4;c.beginPath();c.moveTo(x,y);c.lineTo(x-14-v*70,y+2);c.stroke()}c.globalAlpha=1}}
+function rissMalen(dt){const c=vorn.k,st=bild.riss;c.clearRect(0,0,vorn.w,vorn.h);if(!st)return;const {v,pkt}=st,tempo=Math.abs(v-vAlt)/Math.max(dt,.001);vAlt=v;
+ if(pkt){const P=pkt.map(([a,b])=>[a/100*vorn.w,b/100*vorn.h]),ort=u=>{const i=Math.min(P.length-2,Math.floor(u*(P.length-1))),q=u*(P.length-1)-i;return[P[i][0]+(P[i+1][0]-P[i][0])*q,P[i][1]+(P[i+1][1]-P[i][1])*q]};
+  if(R()<dt*(1.6+Math.min(12,tempo*14))){const [x,y]=ort(R()),s=R()<.5?-1:1,w=[[x,y]];let a=x,b=y;for(let j=0;j<4;j++){a+=s*(9+R()*20);b+=(R()-.35)*26;w.push([a,b])}aeste.push({w,a:0})}
+  if(R()<dt*(3+Math.min(40,tempo*50))){const [x,y]=ort(R());splitter.push({x,y,vx:(R()-.5)*60,vy:-10-R()*40,d:R()*6,w:(R()-.5)*7,g:3+R()*6,a:0})}
+  const q=(T*.32)%1.35;if(q<1){c.lineCap='round';for(let j=0;j<9;j++){const u=q-j*.012;if(u<0)break;const [x,y]=ort(u);c.globalAlpha=(1-j/9)*.9;c.fillStyle='#fff';c.beginPath();c.arc(x,y,7-j*.6,0,7);c.fill()}}}
+ c.lineJoin='miter';c.lineCap='butt';for(const z of aeste){z.a+=dt;const u=z.a/.32;if(u>=1)continue;const n=Math.ceil(z.w.length*Math.min(1,u*3));c.globalAlpha=u<.6?1:(1-u)/.4;for(const [b,f] of [[7,'#17110e'],[3,'#fff']]){c.strokeStyle=f;c.lineWidth=b;c.beginPath();z.w.slice(0,Math.max(2,n)).forEach((p,i)=>c[i?'lineTo':'moveTo'](...p));c.stroke()}}
+ aeste=aeste.filter(z=>z.a<.32);
+ for(const s of splitter){s.a+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=70*dt;s.d+=s.w*dt;const u=s.a/1.1;if(u>=1)continue;c.globalAlpha=1-u*u;c.save();c.translate(s.x,s.y);c.rotate(s.d);c.beginPath();c.moveTo(-s.g,s.g*.7);c.lineTo(s.g,s.g*.3);c.lineTo(0,-s.g);c.closePath();c.fillStyle='#fff';c.strokeStyle='#17110e';c.lineWidth=2;c.stroke();c.fill();c.restore()}
+ splitter=splitter.filter(s=>s.a<1.1);
+ // Funken fliegen vor dem Boss aus dem Portal
+ const o=(p=>v>2.5?p[3]:p[0])(tore),X=o.x,Y=o.y;c.globalCompositeOperation='lighter';for(let i=0;false&&i<(12+26*schub)*fein;i++){const q=(T*(.22+zufall(i,1)*.2)+zufall(i,2))%1,a=-PI*(.05+.9*zufall(i,3)),r=o.H*(.1+.62*q);c.globalAlpha=(1-q)*Math.min(1,q*9);c.fillStyle=i%3?'#ff7a3c':'#ffe0b0';c.beginPath();c.arc(X+Math.cos(a)*r*.8+Math.sin(T*2+i)*6,Y+o.H*.2+Math.sin(a)*r,(1+2*zufall(i,4))*(1-q*.5),0,7);c.fill()}
+ c.globalCompositeOperation='source-over';c.globalAlpha=1}
+let runde=0;
+function start(dt){const v=bild.riss?.v??0,da=i=>v>i-1&&v<i+1,n=Math.round(v);if(n!==runde){runde=n;stoss()}
+ const b=wirbelBild();
+ flacker=.72+.16*Math.sin(T*3.1)+.12*Math.sin(T*7.7+Math.sin(T*2.3)*2);
+ false&&tore.forEach((p,i)=>{if(!da(i)||(p.boss&&!p.boss.src))return;if(b){portal(p,b);p.bild.style.opacity=0}p.s.style.opacity=Math.min(1,flacker*.8+schub*.5);if(p.boss)p.boss.style.translate=`0 ${(Math.sin(T*1.9)*2.2).toFixed(2)}%`});
+ for(let i=0;i<3;i++)if(da(i)&&welten[i].naturalWidth)luftMalen(i);
+ rissMalen(dt);
+ const s=Math.max(0,scrollY-bild.offsetTop);if(s!==start.s){start.s=s;welten.forEach((w,i)=>{if(w){const y=`0 ${(s*.34).toFixed(1)}px`;w.style.translate=y;luft[i].c.style.translate=y}});for(const z of ziffern)z.style.translate=`0 ${(s*.2).toFixed(1)}px`}}
+
+/* ---------- Bunker: Lampe, Risslicht, Einschläge oben, Staub rieselt ---------- */
+const bb=document.querySelector('.bunkerbild'),bf=flaeche(bb,'auf');let koerner=[],naechster=.7,dunkel=0;
+function bunker(dt){const c=bf.k,w=bf.w,h=bf.h,t=zuletzt/1000;c.clearRect(0,0,w,h);
+ if((naechster-=dt)<0){naechster=6+R()*5;dunkel=1;bb.firstElementChild.animate([{transform:'none'},{transform:'translate(3px,5px)'},{transform:'translate(-3px,-3px)'},{transform:'translate(2px,2px)'},{transform:'none'}],{duration:340});for(let i=0;i<46*fein;i++)koerner.push({x:w*(.12+R()*.76),y:h*(.29+R()*.02),v:20+R()*50,g:.8+R()*1.8,a:-R()*1.1})}
+ dunkel=Math.max(0,dunkel-dt*1.4);const lampe=(.8+.08*Math.sin(t*2.3)+.05*Math.sin(t*9.1))*(1-dunkel*(R()<.5?.85:.2));
+ c.globalCompositeOperation='lighter';schein(c,w*.469,h*.597,w*.3,'255,186,92',.36*lampe);schein(c,w*.469,h*.588,w*.07,'255,236,180',.4*lampe);
+ for(const [x,q] of [[.385,0],[.655,2]]){const a=.2+.12*Math.sin(t*1.7+q)+.1*Math.sin(t*5.3+q);schein(c,w*x,h*.05,w*.17,'70,200,235',a+dunkel*.3)}
+ if(t%1.6<.8)schein(c,w*.394,h*.463,w*.02,'90,255,110',.9);
+ for(let i=0;i<18*fein;i++){const q=(t*(.03+zufall(i,1)*.03)+zufall(i,2))%1;c.globalAlpha=.55*Math.sin(q*PI);c.fillStyle='#ffe2ac';c.beginPath();c.arc(w*(.3+zufall(i,3)*.42+.02*Math.sin(t*.6+i)),h*(.72-q*.32),.7+zufall(i,4)*1.1,0,7);c.fill()}
+ c.globalCompositeOperation='source-over';c.fillStyle='#b9a58c';for(const k of koerner){k.a+=dt;if(k.a<0)continue;k.v+=130*dt;k.y+=k.v*dt;c.globalAlpha=.8*Math.max(0,1-k.a/1.5);c.fillRect(k.x+Math.sin(k.a*8)*1.5,k.y,k.g,k.g*2.2)}
+ koerner=koerner.filter(k=>k.a<1.5);c.globalAlpha=1}
+
+/* ---------- Werkstatt: Schweißfunken, Lampen, Staub im Licht ---------- */
+const hb=document.querySelector('.halle'),hf=flaeche(hb,'auf',hb.firstElementChild);let glut=[],bogen=0,pause=.9;
+function halle(dt){const c=hf.k,t=zuletzt/1000,L=lage(hf,1215,810,parseFloat(getComputedStyle(hb).backgroundPositionX)/100,.6),[x,y,m]=L(.771,.557);c.clearRect(0,0,hf.w,hf.h);
+ if((pause-=dt)<0){bogen=bogen?0:1;pause=bogen?.7+R()*1.3:.5+R()*2.2}
+ if(bogen){const z=.6+R()*.4;c.globalCompositeOperation='lighter';schein(c,x,y,300*m*z,'150,190,255',.34*z);schein(c,x,y,46*m,'255,250,230',z);if(R()<dt*70)for(let i=0;i<2;i++){const a=-PI*R(),s=(80+R()*260)*m;glut.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60*m,a:0,l:.5+R()*.7,b:y+(40+R()*70)*m})}}
+ c.globalCompositeOperation='lighter';c.lineCap='round';for(const g of glut){g.a+=dt;g.vy+=520*m*dt;g.x+=g.vx*dt;g.y+=g.vy*dt;if(g.y>g.b){g.y=g.b;g.vy*=-.35;g.vx*=.6}c.globalAlpha=Math.max(0,1-g.a/g.l);c.strokeStyle=g.a<.25?'#fff1c9':'#ff9a3c';c.lineWidth=2*m;c.beginPath();c.moveTo(g.x,g.y);c.lineTo(g.x-g.vx*.03,g.y-g.vy*.03);c.stroke()}glut=glut.filter(g=>g.a<g.l);c.globalAlpha=1;
+ for(const [a,b,g,q] of [[.089,.323,52,0],[.233,.385,42,1.7],[.889,.464,42,3]]){const [lx,ly]=L(a,b);schein(c,lx,ly,g*m,'70,230,220',.24+.08*Math.sin(t*2+q)-(Math.sin(t*.7+q*4)>.96&&R()<.5?.25:0))}
+ for(let i=0;i<20*fein;i++){const q=(t*(.02+zufall(i,1)*.02)+zufall(i,2))%1,[px,py]=L(.38+zufall(i,3)*.26+.012*Math.sin(t*.5+i),.12+q*.55);c.globalAlpha=.4*Math.sin(q*PI);c.fillStyle='#cfe6ec';c.beginPath();c.arc(px,py,.8+zufall(i,4)*1.2,0,7);c.fill()}
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';}
+
+/* ---------- Logo: Strom läuft auf den gezeichneten Leitungen in den Chip, dann glänzt die Schrift ---------- */
+const LOGO={"b":[[[90,-6],[90,4.1],[126.3,40.4],[126.3,67]],[[111.5,-6],[111.5,5.5],[143.5,37.5],[143.5,67]],[[125.5,-6],[125.5,3],[160.5,38],[160.5,67]],[[144.5,-6],[144.5,2.5],[177.5,35.5],[177.5,67]],[[168.8,-6],[168.8,3.8],[194.5,29.5],[194.5,67]],[[183,-6],[183,2],[211.5,30.5],[211.5,67]],[[189.9,-6],[228.5,32.6],[228.5,67]],[[275.5,-6],[245.5,24],[245.5,67]],[[299.9,-6],[262.5,31.4],[262.5,67]],[[310,-6],[310,3],[279.5,33.5],[279.5,67]],[[321.6,-6],[321.6,7.4],[296.5,32.5],[296.5,67]],[[342.4,-6],[342.4,5.1],[313.5,34],[313.5,67]],[[354,-6],[354,10],[330.5,33.5],[330.5,67]],[[373.5,8],[373.5,12.5],[348,38],[348,67]],[[396.5,-6],[396.5,9.5],[365.4,40.6],[365.4,67]],[[418.5,-6],[418.5,5],[383,40.5],[383,67]],[[81.5,518],[126.3,473.2],[126.3,452]],[[106,518],[143.5,480.5],[143.5,452]],[[126.5,518],[160.8,483.7],[160.8,452]],[[152.5,518],[152.5,508.5],[177.7,483.3],[177.7,452]],[[159,518],[194.2,482.8],[194.2,452]],[[184.5,518],[211.4,491.1],[211.4,452]],[[199.9,518],[228.3,489.6],[228.3,452]],[[217.5,518],[244.8,490.7],[244.8,452]],[[242,518],[261.5,498.5],[261.5,452]],[[299.5,518],[278.6,497.1],[278.6,452]],[[322,518],[295.5,491.5],[295.5,452]],[[338,518],[312.2,492.2],[312.2,452]],[[355,518],[329,492],[329,452]],[[386,518],[347,479],[347,452]],[[404,518],[364.5,478.5],[364.5,452]],[[425.5,518],[382.2,474.7],[382.2,452]],[[-6,90.5],[36.3,132.8],[59,132.8]],[[-6,118.5],[24.7,149.2],[59,149.2]],[[42,165.6],[59,165.6]],[[34,179.8],[59,179.8]],[[-6,171],[5.9,171],[30.4,195.5],[59,195.5]],[[-6,182.5],[2.4,182.5],[31.4,211.5],[59,211.5]],[[-6,188.5],[32.5,227],[59,227]],[[4,218.5],[27.9,242.4],[59,242.4]],[[-6,258.5],[59,258.5]],[[-6,273.6],[59,273.6]],[[-6,317.5],[22,289.5],[59,289.5]],[[-6,337.5],[26.3,305.2],[59,305.2]],[[-6,355.5],[28.8,320.7],[59,320.7]],[[-6,372.5],[30,336.5],[59,336.5]],[[-6,389],[30.8,352.2],[59,352.2]],[[-6,407],[33.1,367.9],[59,367.9]],[[-6,427.5],[37.7,383.8],[59,383.8]],[[518,86],[471.5,132.5],[452,132.5]],[[518,107.4],[476.4,149],[452,149]],[[518,125],[478.2,164.8],[452,164.8]],[[518,141.6],[479.4,180.2],[452,180.2]],[[518,158.5],[481,195.5],[452,195.5]],[[518,176.5],[483.2,211.3],[452,211.3]],[[518,196],[487,227],[452,227]],[[518,242.8],[452,242.8]],[[518,258.4],[452,258.4]],[[518,305.5],[486.1,273.6],[452,273.6]],[[507,315],[481.5,289.5],[452,289.5]],[[518,335],[509,335],[479.2,305.2],[452,305.2]],[[518,346],[505,346],[479.7,320.7],[452,320.7]],[[518,377],[477.5,336.5],[452,336.5]],[[518,394.5],[475.5,352],[452,352]],[[518,411.5],[474.5,368],[452,368]],[[518,430.5],[471.3,383.8],[452,383.8]]],"g":"M136.3 150H166.2V201.7H217V150H247V281.7H217V226.3H166.2V281.7H136.3ZM266.7 150H331C357 150 371.7 162 371.7 181C371.7 195 365 206 353.5 212C368 216 376.2 228 376.2 244C376.2 268 360 281.7 334 281.7H266.7ZM295 173V205.8H326C337 205.8 342.5 199 342.5 189.5C342.5 179 337 173 326 173ZM295 225V259.7H328C341 259.7 347.5 253 347.5 242.5C347.5 231 341 225 328 225Z","k":"M135.8 297.5H151.7V351.3H181.7V365.8H135.8ZM212.2 297.5H228.3L255 365.8H238.7L232.6 350.3H207.8L201.7 365.8H185.8ZM219.2 315H221.2L231 340.8H211.4ZM261.3 297.5H293.5C307 297.5 314.7 304 314.7 314C314.7 321 311.5 327 305.8 330C313.5 332.5 318 338.5 318 346.5C318 359 309.5 365.8 296 365.8H261.3ZM276.3 309.2V326.7H290C296.5 326.7 299.2 323 299.2 318C299.2 312.5 296.5 309.2 290 309.2ZM276.3 337V354.7H292C299.5 354.7 303.3 351.5 303.3 346C303.3 340 299.5 337 292 337ZM375 305C368 299.3 360.5 296.3 350.5 296.3C334.5 296.3 324.2 304.5 324.2 316.3C324.2 328.5 332.5 332 345 335.5C356 338.5 361.6 340.6 361.6 346.6C361.6 351.8 357.5 354.8 350.8 354.8C343.5 354.8 337.8 352 332.4 346.2L322.4 354.6C329 362.8 338.5 367.2 350.8 367.2C367 367.2 376.8 359 376.8 346.2C376.8 333.5 368.5 329.5 356 326C345.5 323 339.8 321 339.8 315.4C339.8 311 344 308.4 350.4 308.4C356.5 308.4 361.8 311.5 366.8 316.6Z"},lb=document.querySelector('.logo'),lf=flaeche(lb,'auf'),schrift=new Path2D(LOGO.g+LOGO.k);let strom=[],lade=0,glanz=9,welle=.2;
+const bahnen=LOGO.b.map(b=>{const p=new Path2D();let n=0;b.forEach(([x,y],i)=>{i?p.lineTo(x,y):p.moveTo(x,y);if(i)n+=Math.hypot(x-b[i-1][0],y-b[i-1][1])});return{p,n,ziel:b[b.length-1],hell:0}});
+function logo(dt){const c=lf.k,neu=v=>strom.push({b:bahnen[R()*bahnen.length|0],a:-R()*.25*v,l:.6+R()*.5});c.clearRect(0,0,lf.w,lf.w);
+ // alle paar Sekunden eine große Welle, dazwischen einzelne Stöße
+ if(R()<dt*7)neu(1);if((welle-=dt)<0){welle=4.6;for(let i=0;i<44;i++)neu(2)}
+ for(const p of strom){p.a+=dt;if(p.a>=p.l){lade=Math.min(1,lade+(welle>2.6?.045:.008));p.b.hell=1;p.weg=1}}strom=strom.filter(p=>!p.weg);
+ if(lade>.75&&glanz>2.2){glanz=0;lade=1}glanz+=dt;lade=Math.max(0,lade-dt*.5);
+ c.save();c.scale(lf.w/512,lf.w/512);c.globalCompositeOperation='lighter';c.lineCap=c.lineJoin='round';
+ for(const p of strom){if(p.a<0)continue;const s=30,kopf=p.a/p.l*p.b.n;c.setLineDash([s,999]);c.lineDashOffset=s-kopf;for(const[b,f]of[[9,'rgba(37,201,230,.16)'],[5,'rgba(37,201,230,.35)'],[2.2,'#b8f6ff']]){c.lineWidth=b;c.strokeStyle=f;c.stroke(p.b.p)}}
+ c.setLineDash([]);for(const b of bahnen)if(b.hell>0){schein(c,b.ziel[0],b.ziel[1],17,'120,238,255',.85*b.hell);b.hell-=dt*2.4}
+ // Schrift lädt sich türkis auf, dann läuft ein heller Glanz schräg darüber
+ if(lade>.02){schein(c,256,256,190,'31,169,196',.16*lade);c.globalAlpha=.4*lade;c.fillStyle='#1fa9c4';c.fill(schrift,'evenodd');c.globalAlpha=1}
+ if(glanz<1.1){const x=70+glanz*420,v=c.createLinearGradient(x-70,0,x+70,36);v.addColorStop(0,'rgba(255,196,80,0)');v.addColorStop(.35,'rgba(255,200,90,.6)');v.addColorStop(.5,'rgba(255,238,190,.88)');v.addColorStop(.65,'rgba(255,200,90,.6)');v.addColorStop(1,'rgba(255,196,80,0)');c.globalCompositeOperation='source-over';c.fillStyle=v;c.fill(schrift,'evenodd')}
+ c.restore()}
+lb.addEventListener('click',()=>{welle=0;lade=.6;glanz=9});
+
+/* ---------- Kopf des Roboters dreht sich wie im Spiel; Fahrgestell und Rumpf stehen fest ---------- */
+const vieleck=(p,regel='')=>`polygon(${regel}${p.map(([x,y])=>x+'% '+y+'%').join()})`,koepfe=[];
+function kopf(b,m){const k=b.cloneNode();k.removeAttribute('id');k.alt='';k.classList.add('kopf');if(b.dataset.src)k.dataset.src=b.dataset.src;k.style.clipPath=vieleck(m.kopf);k.style.transformOrigin=m.dreh;b.after(k);koepfe.push([b,k]);b.style.clipPath=vieleck([[-20,-20],[120,-20],[120,120],[-20,120],[-20,-20],...m.loch,m.loch[0],[-20,-20]],'evenodd,')}
+
+/* ---------- Takt ---------- */
+function bilde(z){lauf=0;if(!an)return;const roh=(z-zuletzt)/1000,dt=Math.min(.05,Math.max(.001,roh));zuletzt=z;
+ // wird das Gerät zu langsam: weniger Teilchen
+ if(roh<.5){langsam=langsam*.95+roh*.05;if(langsam>.028&&fein>.5){fein=.5}}
+ schub=Math.max(0,schub-dt*.9);wandel+=dt;T+=dt*(1+3.2*schub);
+ if(sicht.has(bild))start(dt);if(sicht.has(bb))bunker(dt);if(sicht.has(hb))halle(dt);if(sicht.has(lb))logo(dt);plane()}
+const plane=()=>{if(an&&!lauf&&sicht.size)lauf=requestAnimationFrame(bilde)};
+function messen(){huegel();tormass();luft.forEach(f=>mass(f,1.5));mass(vorn,2);mass(bf,2);mass(hf,1.5);mass(lf,3);const o=bild.getBoundingClientRect();for(const p of tore){const q=p.tor.getBoundingClientRect();p.x=q.left-o.left+q.width/2;p.y=q.top-o.top+q.height/2}start.s=-1}
+function schalten(){const soll=!ruhig.matches&&!document.documentElement.classList.contains('still');if(soll===an)return;an=soll;document.documentElement.classList.toggle('lebt',an);
+ if(an){if(!koepfe.length){mechs.forEach((b,i)=>kopf(b,i?MECH[i]:MECH1G));kopf(hb.querySelector('.steht'),MECH[0])}zuletzt=performance.now();messen();plane()}
+ else for(const p of tore)p.bild.style.opacity='',p.k.clearRect(0,0,9999,9999)}
+new IntersectionObserver(e=>{for(const x of e){if(x.isIntersecting){if(x.target===bild&&!sicht.has(bild)&&an&&T)stoss();sicht.add(x.target)}else sicht.delete(x.target)}zuletzt=performance.now();plane()},{threshold:.12}).observe(bild);
+const spaeher=new IntersectionObserver(e=>{for(const x of e)x.isIntersecting?sicht.add(x.target):sicht.delete(x.target);plane()});spaeher.observe(bb);spaeher.observe(hb);spaeher.observe(lb);
+// Eigener Auftritt je Abschnitt, einmal beim Hineinscrollen
+const auftritt=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add('da');auftritt.unobserve(x.target)}},{threshold:.25});for(const x of [document.querySelector('#trailer .bald'),hb])auftritt.observe(x);
+addEventListener('resize',()=>an&&messen());ruhig.addEventListener('change',schalten);
+bild.addEventListener('tippen',e=>{const p=tore[(bild.riss?.v??0)>2.5?3:0];if(an&&Math.hypot((e.detail.x-p.x)/.5,e.detail.y-p.y)<p.H*.7)stoss()});
+// Knöpfe sprühen beim Drücken Funken
+document.addEventListener('pointerdown',e=>{const k=e.target.closest('.kn');if(!k||!an)return;for(let i=0;i<9;i++){const s=document.createElement('i');s.className='funke';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.append(s);const a=R()*PI*2,w=30+R()*46;s.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:`translate(${Math.cos(a)*w}px,${Math.sin(a)*w+22}px) scale(0)`}],{duration:380+R()*200,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove()}});
+const halt=document.getElementById('halt');halt.hidden=ruhig.matches;halt.onclick=()=>{const s=document.documentElement.classList.toggle('still');halt.textContent=t(s?'Bewegung einschalten':'Bewegung anhalten');schalten()};
+schalten();
+}
+}
+}</script>
+<script>for(const h of document.querySelectorAll('h2')){h.innerHTML='<i class="hof"></i><span>'+h.innerHTML+'</span>'}0&&document.querySelector('#trailer').insertAdjacentHTML('beforeend','<i class="glut"></i>')</script><dialog id="gross" aria-label="12:21"><img alt=""><button type="button">✕</button></dialog>
+<script>{ // Spielbilder groß ansehen: Tippen öffnet, Tippen oder Esc schließt (Harry, 29.12.)
+const d=document.getElementById('gross'),g=d.querySelector('img'),auf=b=>{g.src=b.src;g.alt=b.alt;d.querySelector('button').ariaLabel=document.documentElement.lang==='en'?'Close':'Schließen';d.showModal()};
+for(const b of document.querySelectorAll('#bilder img')){b.tabIndex=0;b.role='button';b.addEventListener('click',()=>auf(b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();auf(b)}})}
+d.addEventListener('click',()=>d.close())}</script>
+<script>{ // 12:21 entzündet sich: Feuer im Shader (hohe Zungen, Glut in den Ziffern, Funken), läuft einmal von links über die Uhr (Harry, 29.12.)
+// Fläche in viewBox-Einheiten der Uhr: links/rechts 36, oben 70, unten 16 Einheiten Rand
+const BX=-44,BY=-70,BW=444,BH=206,W=BW*2,H=BH*2;
+// Form der Ziffern als Textur: R weich, G breit weich, B scharf. Eigener Weichzeichner, weil Safari canvas.filter nicht kann.
+const form=document.createElement('canvas');form.width=W;form.height=H;const q=form.getContext('2d');q.fillRect(0,0,W,H);q.scale(2,2);q.translate(-BX,-BY);q.strokeStyle=q.fillStyle='#fff';q.lineWidth=26;
+const teil=(x,d,f)=>{q.save();q.translate(x,0);q.stroke(new Path2D(d));if(f)q.fill(new Path2D(f));q.restore()},E=['M24 0V88M-2 107H50','M11 0L-6 15V38L11 27Z'],Z='M2 13H50L63 26V48L50 60H28L15 72V88M2 107H78';teil(0,...E);teil(66,Z);teil(0,'M179 22V48M179 72V98');teil(212,Z);teil(306,...E);
+const daten=q.getImageData(0,0,W,H),px=daten.data,scharf=new Float32Array(W*H);for(let i=0;i<W*H;i++)scharf[i]=px[i*4]/255;
+const weich=(a,r)=>{const b=new Float32Array(W*H),c=new Float32Array(W*H),n=2*r+1,kx=x=>Math.min(W-1,Math.max(0,x)),ky=y=>Math.min(H-1,Math.max(0,y));
+ for(let y=0;y<H;y++){const o=y*W;let s=0;for(let x=-r;x<=r;x++)s+=a[o+kx(x)];for(let x=0;x<W;x++){b[o+x]=s/n;s+=a[o+kx(x+r+1)]-a[o+kx(x-r)]}}
+ for(let x=0;x<W;x++){let s=0;for(let y=-r;y<=r;y++)s+=b[ky(y)*W+x];for(let y=0;y<H;y++){c[y*W+x]=s/n;s+=b[ky(y+r+1)*W+x]-b[ky(y-r)*W+x]}}return c};
+const fein=weich(weich(scharf,4),4),breit=weich(weich(scharf,16),16);for(let i=0;i<W*H;i++){px[i*4]=fein[i]*255;px[i*4+1]=breit[i]*255;px[i*4+2]=scharf[i]*255}
+const VS='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;uniform sampler2D s;uniform float t,front,kalt;varying vec2 u;
+const vec2 G=vec2(444.,206.);
+float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,r=0.;for(int i=0;i<4;i++){r+=a*n(p);p=mat2(.8,.6,-.6,.8)*p*2.03;a*=.5;}return r/.9375;}
+vec3 tx(vec2 p){return texture2D(s,p/G).rgb;}
+void main(){vec2 p=u*G;float x=p.x-44.;
+ float an=smoothstep(front+4.,front-40.,x),stich=exp(-pow((x-front+24.)/22.,2.));
+ // Wind, Zungen und Schwall
+ float w1=fbm(vec2(p.x*.02,p.y*.016+t*1.1))-.5,w2=fbm(vec2(p.x*.06+9.,p.y*.045+t*2.8))-.5;
+ float zunge=fbm(vec2(p.x*.05+w1*1.5,t*.9)),schwall=fbm(vec2(p.x*.01,t*.35));
+ float hoch=mix(30.,104.,smoothstep(.28,.78,zunge))*(.7+.6*schwall)+stich*22.;
+ float heiss=0.,ver=h(gl_FragCoord.xy);for(int i=0;i<24;i++){float k=(float(i)+ver)/24.;heiss=max(heiss,tx(p+vec2((w1*34.+w2*12.)*k,k*hoch)).r*(1.-k));}
+ // Wirbel: verzerrtes Rauschen, das nach oben zieht und die Spitzen ausfranst
+ vec2 q=vec2(p.x*.09,p.y*.035+t*3.6);float wa=fbm(q+vec2(0.,t*.5)),n1=fbm(q+vec2(wa*1.8,wa*.6)),n2=fbm(vec2(p.x*.2+wa*2.,p.y*.075+t*6.));
+ float f=max(heiss-(n1*.7+n2*.3)*(1.-heiss*.5)*.74,0.)*an*smoothstep(0.,16.,p.y);
+ // Farbe nach Temperatur: weißgelb nur unten am Brandherd, nach oben orange, die Spitzen dunkelrot und durchscheinend
+ float temp=clamp(f*.3+heiss*heiss*heiss*.8,0.,1.);
+ vec3 c1=mix(vec3(.9,.13,0.),vec3(.03,.1,.7),kalt),c2=mix(vec3(1.,.36,0.),vec3(.02,.42,1.),kalt),c3=mix(vec3(1.,.78,.25),vec3(.3,.8,1.),kalt),c4=mix(vec3(1.,.97,.82),vec3(.92,1.,1.),kalt);
+ vec3 c=mix(c1,c2,smoothstep(0.,.35,temp));c=mix(c,c3,smoothstep(.3,.65,temp));c=mix(c,c4,smoothstep(.6,1.,temp));
+ float a=pow(smoothstep(0.,.42,f),1.3);vec3 m=tx(p);float aussen=1.-m.b;
+ c*=.78+.44*n1;vec4 o=vec4(c*a*(.95+.5*temp),a*(.62+.38*temp))*aussen;
+ // Schein über den Ziffern
+ float gl=tx(p+vec2(0.,14.)).g*an;o+=vec4(c2*gl*.3,gl*.1)*aussen*(1.-a);
+ // Glut in den Ziffern: heiße Ränder, kaum sichtbare Risse
+ float rand=m.b*(1.-smoothstep(.6,.97,m.r)),riss=pow(1.-abs(2.*fbm(vec2(p.x*.085,p.y*.085-t*.1))-1.),11.)*m.b,puls=.6+.4*n(vec2(p.x*.04+t*.9,p.y*.04));
+ float e=(rand*.65+riss*.14)*puls*an;o+=vec4(mix(c2,c3,riss)*e,e*.75);
+ // Funken steigen auf
+ float fk=0.;for(int l=0;l<3;l++){float fl=float(l),cw=10.+fl*6.,ci=floor(p.x/cw),r=h(vec2(ci,fl*17.+1.)),ph=t*(.22+.25*h(vec2(ci+3.,fl)))+r,leben=fract(ph),r3=h(vec2(ci,floor(ph)+fl*7.));
+  vec2 sp=vec2((ci+.5)*cw+sin(leben*7.+r*30.)*cw*.32,110.-r3*50.-leben*(60.+50.*r));
+  float d=length(p-sp);fk+=step(.45,r3)*smoothstep(.08,.3,tx(vec2(sp.x,110.-r3*50.)).g)*(1.-leben)*smoothstep(0.,.08,leben)*(smoothstep(1.5,.2,d)+.25*smoothstep(5.,0.,d));}
+ o+=vec4(c3*fk,fk*.8)*aussen*an;
+ gl_FragColor=min(o,vec4(1.));}`;
+const zeiten=[...document.querySelectorAll('.zeit')];
+const uhren=zeiten.map(z=>{const s=z.querySelector('.ziffern'),c=document.createElement('canvas');c.className='feuer';c.setAttribute('aria-hidden','true');const g=c.getContext('webgl',{premultipliedAlpha:true});if(!g)return null;
+ const pr=g.createProgram();for(const [art,v] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const o=g.createShader(art);g.shaderSource(o,v);g.compileShader(o);g.attachShader(pr,o)}g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;g.useProgram(pr);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,daten);for(const [k,v] of [[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,v);
+ g.uniform1f(g.getUniformLocation(pr,'kalt'),z.classList.contains('dunkel')?1:0);s.after(c);
+ return{z,s,c,g,ut:g.getUniformLocation(pr,'t'),uf:g.getUniformLocation(pr,'front'),start:0}});
+const mass=()=>{for(const u of uhren){if(!u)continue;const zug=u.s.style.translate;u.s.style.translate='';const a=u.s.getBoundingClientRect(),b=u.z.getBoundingClientRect();u.s.style.translate=zug;const m=a.width/372,d=Math.min(devicePixelRatio||1,2),w=BW*m,h=BH*m;
+ Object.assign(u.c.style,{left:a.left-b.left+(BX+16)*m+'px',top:a.top-b.top+BY*m+'px',width:w+'px',height:h+'px'});u.c.width=w*d;u.c.height=h*d;u.g.viewport(0,0,u.c.width,u.c.height)}};
+let sicht=false,lauf=0;
+const bild=zeiten[0].parentElement,mal=t=>{lauf=0;if(!sicht||!document.documentElement.classList.contains('lebt'))return;lauf=requestAnimationFrame(mal);const v=bild.riss?.v??0;
+ uhren.forEach((u,i)=>{if(!u)return;if(Math.abs(v-i)>=1){u.start=0;return}u.start||=t;const front=(t-u.start)/1500*430-20;u.c.style.translate=u.s.style.translate;u.s.classList.toggle('brennt',front>60);u.g.uniform1f(u.ut,t/1000%600);u.g.uniform1f(u.uf,front);u.g.drawArrays(u.g.TRIANGLES,0,3)})};
+const an=()=>{if(!lauf&&sicht)lauf=requestAnimationFrame(mal)};
+mass();addEventListener('resize',mass);new IntersectionObserver(e=>{sicht=e[0].isIntersecting;an()}).observe(bild);new MutationObserver(an).observe(document.documentElement,{attributeFilter:['class']})}</script>
+<script>{ // Letztes Bild: Fahrt beginnt neu, sobald es gewählt wird; danach tippt das Hologramm wechselnde Meldungen (der Knopf wird in jedem Bild neu gesetzt, darum nur auf den Wechsel achten)
+const z=document.querySelector('.zeit.dunkel'),kn=document.querySelectorAll('.zeiten button')[3],bl=z.querySelector('.blase'),TEXT={de:["ZEITSPRUNG ERKANNT.", "ZIEL: UNBEKANNT.", "ZUKUNFT-DATEN: GESPERRT.", "SYSTEM BEREIT. WARTE AUF BEFEHL.", "SCANNE ZEITLINIE … FEHLER 12:21", "BEEP. ICH VERRATE NICHTS.", "AKKU 98 %. ROST 100 %. LÄUFT.", "START: 01.01.2027, 12:21 UHR."],en:["TIME JUMP DETECTED.", "DESTINATION: UNKNOWN.", "FUTURE DATA: LOCKED.", "SYSTEM READY. AWAITING ORDERS.", "SCANNING TIMELINE … ERROR 12:21", "BEEP. MY LIPS ARE SEALED.", "BATTERY 98 %. RUST 100 %. FINE.", "LAUNCH: JAN 1, 2027, 12:21."]};
+let war=false,nr=Math.floor(Math.random()*8),uhr=0;
+function tippe(){const t=TEXT[document.documentElement.lang==='en'?'en':'de'][nr++%8];let i=0;(function w(){if(!document.documentElement.classList.contains('lebt')){bl.textContent=t;uhr=setTimeout(w,500);return}bl.textContent=t.slice(0,++i);uhr=setTimeout(i<t.length?w:tippe,i<t.length?45:3200)})()}
+new MutationObserver(()=>{const ist=kn.getAttribute('aria-pressed')==='true';clearTimeout(ist===war?-1:uhr);if(ist&&!war){z.classList.remove('faehrt');void z.offsetWidth;z.classList.add('faehrt');if(document.documentElement.classList.contains('lebt')){bl.textContent='';uhr=setTimeout(tippe,2400)}}war=ist}).observe(kn,{attributeFilter:['aria-pressed']})}</script>
+<script>{ // Kettenstaub wie im Spiel (buehne: federn): Wolken entstehen hinten an den Ketten, solange der Roboter fährt, beim Bremsen auch vorn; sie treiben zurück, wachsen und verblassen
+const wolke=(rgb,saat)=>{const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');let n=saat;const R=()=>(n=(n*9301+49297)%233280)/233280;for(let i=0;i<6;i++){const x=48+(R()-.5)*34,y=48+(R()-.5)*30,r=22+R()*14,v=g.createRadialGradient(x,y,0,x,y,r);v.addColorStop(0,'rgba('+rgb+',.62)');v.addColorStop(.55,'rgba('+rgb+',.3)');v.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=v;g.fillRect(0,0,96,96)}return c};
+const BILD=[wolke('236,230,220',3),wolke('226,220,210',11),wolke('240,234,226',27)],rnd=(a,b)=>a+Math.random()*(b-a),html=document.documentElement;
+// Kettenglieder unten: Abstand, Oberkante, Höhe, von, bis (Bildpunkte im Roboterbild, Reihenfolge Stufe 1 bis 3); gemessen 29.12.
+const GLIED=[[25.6,548,12,114,454],[24.7,534,11,90,430],[24.7,534,11,90,420]];
+const felder=[...document.querySelectorAll('.zeit')].map(z=>{const m=z.querySelector('.gast')||z.querySelector('.mech:not(.kopf)'),c=document.createElement('canvas');c.className='staub';c.setAttribute('aria-hidden','true');m.before(c);const K=document.createElement('canvas');K.width=596;K.height=560;K.setAttribute('aria-hidden','true');K.className=m.className==='gast'?'kette':'mech kette';m.className==='gast'?m.append(K):m.after(K);const b=m.querySelector('img')||m;return{z,m,c,K,b,kk:K.getContext('2d'),G:GLIED[+/mech(\d)/.exec(b.src||b.dataset.src)[1]-1],teile:[m],weg:0,a:0,nick:0,nv:0,u:0,k:c.getContext('2d'),P:[],x:null,v:0}});
+let bis=0,lauf=0,alt=0;
+function bild(t){lauf=0;const dt=Math.min(3,(t-alt)/16.7)||1;alt=t;let rege=t<bis;
+ for(const f of felder){const q=f.z.getBoundingClientRect(),r=f.m.getBoundingClientRect();if(!q.width||!r.width)continue;
+  const d=Math.min(devicePixelRatio||1,2),L=f.m.offsetWidth||r.width,x=r.left+r.width/2-Math.sin(f.a)*(f.m.offsetHeight||r.height)*.47-L/2-q.left,v=f.x==null?0:(x-f.x)/dt,W=L,B=W/482,y=r.bottom-q.top-r.height*.03,VD=Math.min(1.6,v/(W*.012));
+  if(v>.3&&f.P.length<110&&Math.random()<dt*VD*.9)f.P.push({x:x+W*rnd(.08,.3),y:y+rnd(-4,8)*B,age:0,life:rnd(22,40),sz:rnd(20,36)*B,vx:rnd(-2.4,-.6)*VD*.4*B,vy:rnd(-.7,-.15)*B,n:f.P.length%3});
+  if(v>.3&&v<f.v-.02&&f.P.length<110&&Math.random()<dt*VD*.5)f.P.push({x:x+W*rnd(.82,.92),y:y+rnd(-6,6)*B,age:0,life:rnd(18,30),sz:rnd(22,38)*B,vx:rnd(.6,2.2)*B,vy:rnd(-.8,-.2)*B,n:f.P.length%3});
+  if(v>.02&&f.b.naturalWidth){const[p,o,g,l,e]=f.G;f.weg=(f.weg+Math.min(v*dt*596/W,p*.42))%p;f.kk.clearRect(0,0,596,560);f.kk.drawImage(f.b,l+f.weg,o,e-l,g,l,o,e-l,g)}
+  // Federung wie im Spiel: Nase hebt beim Anfahren, taucht beim Bremsen
+  const u=v/(W*.012);f.nv+=((f.x==null?0:f.u-u)*.1-f.nick*.09-f.nv*.22)*Math.min(1,dt);f.nick=Math.max(-.045,Math.min(.045,f.nick+f.nv*Math.min(1,dt)));f.u=u;f.a=f.nick+(u>.3?.006*Math.sin(x/B*.045):0);if(Math.abs(f.a)<.0004&&u<.01)f.a=0;else rege=true;
+  for(const el of f.teile){const[ox,oy]=(f.o??=new Map).get(el)||f.o.set(el,getComputedStyle(el).transformOrigin.split(' ').map(parseFloat)).get(el),X=el.offsetWidth*.5-ox,Y=el.offsetHeight*.97-oy;el.style.transform=f.a?`translate(${X}px,${Y}px) rotate(${f.a}rad) translate(${-X}px,${-Y}px)`:''}
+  f.x=x;f.v=v;if(!f.P.length&&!f.voll)continue;
+  if(f.c.width!==Math.round(q.width*d)||f.c.height!==Math.round(q.height*d)){f.c.width=Math.round(q.width*d);f.c.height=Math.round(q.height*d)}
+  const k=f.k;k.setTransform(d,0,0,d,0,0);k.clearRect(0,0,q.width,q.height);f.voll=f.P.length>0;
+  for(const p of f.P){p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const u=p.age/p.life;if(u>=1)continue;const g=p.sz*(1+u*1.5)*1.5;k.globalAlpha=.6*(1-u)*(u<.1?u/.1:1);k.drawImage(BILD[p.n],p.x-g/2,p.y-g/2,g,g)}
+  f.P=f.P.filter(p=>p.age<p.life);if(f.P.length)rege=true}
+ if(rege)lauf=requestAnimationFrame(bild)}
+const los=()=>{if(!html.classList.contains('lebt'))return;bis=performance.now()+3500;for(const f of felder){f.x=null;f.o=new Map;if(f.m.className!=='gast')f.teile=[...f.z.querySelectorAll('.mech')]}if(!lauf){alt=performance.now();lauf=requestAnimationFrame(bild)}};
+new MutationObserver(los).observe(html,{attributeFilter:['class']});new MutationObserver(los).observe(document.querySelector('.zeit.dunkel'),{attributeFilter:['class']});los()}</script>
+</body></html>
