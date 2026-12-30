@@ -109,8 +109,8 @@ nav a:focus-visible{outline-offset:-6px}
 main{overflow-x:clip}
 section:not(#start)>*{max-width:1280px;margin-inline:auto}
 #trailer{padding:clamp(40px,6vw,88px) var(--rand) clamp(64px,9vw,130px);background:linear-gradient(var(--erde) 40%,#242320)}
-#trailer .bald{width:100%;aspect-ratio:16/9;border:14px solid var(--gold);border-image:url(rost-rahmen.webp) 38/24px stretch;box-shadow:0 10px 30px #000a;background:#000}
-.lebt #trailer .bald.da{animation:aufriss 800ms var(--aus) backwards}
+#trailer video{width:100%;aspect-ratio:16/9;border:14px solid var(--gold);border-image:url(rost-rahmen.webp) 38/24px stretch;box-shadow:0 10px 30px #000a;background:#000}
+.lebt #trailer video.da{animation:aufriss 800ms var(--aus) backwards}
 @keyframes aufriss{from{clip-path:polygon(0 47%,12% 53%,25% 46%,38% 54%,50% 47%,63% 53%,76% 46%,88% 54%,100% 48%,100% 52%,88% 58%,76% 50%,63% 57%,50% 51%,38% 58%,25% 50%,12% 57%,0 51%)}to{clip-path:polygon(0 0,12% 0,25% 0,38% 0,50% 0,63% 0,76% 0,88% 0,100% 0,100% 100%,88% 100%,76% 100%,63% 100%,50% 100%,38% 100%,25% 100%,12% 100%,0 100%)}}
 .unter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;margin-top:28px}
 .unter .leise{margin-top:12px}
@@ -176,7 +176,7 @@ summary{min-height:48px;line-height:48px;font-size:21px;cursor:pointer}
 .boden{grid-template-columns:minmax(0,1fr);gap:12px;padding:28px var(--rand) 20px}
 .boden .kn{width:100%}
 .unter,#bunker>div,.schritte,.paar{grid-template-columns:minmax(0,1fr)}
-#trailer .bald{width:calc(100% + 2*var(--rand));max-width:none;margin-inline:calc(-1*var(--rand));border:0;box-shadow:0 -7px var(--gold),0 7px var(--gold)}
+#trailer video{width:calc(100% + 2*var(--rand));max-width:none;margin-inline:calc(-1*var(--rand));border:0;box-shadow:0 -7px var(--gold),0 7px var(--gold)}
 #bunker{padding-bottom:56px}
 .bunkerbild{margin-inline:calc(-1*var(--rand))}
 .halle{min-height:790px!important;background:url(halle.webp) 50% 0/auto 1020px no-repeat}
@@ -245,7 +245,7 @@ html:not(.lebt) .zeit .feuer{display:none}
 .gast .kette{position:absolute;inset:0;width:100%;height:100%}
 .zeit>.staub{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .paar{grid-template-columns:1fr}.mail{display:inline-flex;align-items:center;min-height:48px;color:var(--strom);font-weight:600;overflow-wrap:anywhere}
-#trailer .bald{box-sizing:border-box;display:grid;place-items:center;font:700 clamp(30px,8vw,56px)/1.1 var(--schmal);color:var(--tx);background:radial-gradient(closest-side,#3a2a17,#000)!important}
+#trailer .bald{box-sizing:border-box;aspect-ratio:16/9;display:grid;place-items:center;font:700 clamp(30px,8vw,56px)/1.1 var(--schmal);color:var(--tx);background:radial-gradient(closest-side,#3a2a17,#000)}html[lang=en] #trailer video,html:not([lang=en]) #trailer .bald,html[lang=en] #trailer .ki{display:none}#trailer video{aspect-ratio:9/16!important;width:min(100%,45svh)!important;height:auto!important;margin:0 auto!important}html:not([lang=en]) #trailer video{display:block}#trailer .ki{text-align:center}
 .frei{font-weight:700;color:#ffc766}
 </style></head><body>
 <a class="sprung" href="#spielen">Skip to the game</a>
@@ -278,7 +278,7 @@ html:not(.lebt) .zeit .feuer{display:none}
 
 <div class="strich" aria-hidden="true"><b></b><i></i></div>
 <section id="trailer">
-<div class="bald">Coming soon</div>
+<video src="trailer.mp4" data-poster="trailer.jpg" controls playsinline preload="none" aria-label="Trailer"></video><div class="bald">Coming soon</div><p class="leise ki">Stimme mit KI erzeugt.</p>
 <div class="unter"><h2>Above ground, the battle is on</h2>
 <div><p>Your robot drives and fires on its own. You give it new parts and weapons, and you decide what it gets next.</p></div></div>
 </section>
@@ -371,7 +371,7 @@ bild.addEventListener('pointerup',e=>{if(zug&&Math.hypot(e.clientX-zug.x,e.clien
 for(const t of ['pointerup','pointercancel'])bild.addEventListener(t,()=>zug=null);
 addEventListener('resize',()=>setze(v));
 // Erst wenn das Startbild steht, kommt die zweite Zeit nach und reißt einmal bis in die Mitte auf
-addEventListener('load',()=>{const f=document.querySelector('#trailer .bald');f.poster=f.dataset.poster;hole(1);
+addEventListener('load',()=>{const f=document.querySelector('video');f.poster=f.dataset.poster;hole(1);
 Promise.allSettled([...zeiten[1].querySelectorAll('img')].map(b=>b.decode())).then(()=>{if(!lauf)fahre(.5,1100);hole(2);leben()})});
 function leben(){
 // Leben auf der Seite. Startet erst, wenn das Startbild steht; ruht außerhalb des Bildschirms und bei „Weniger Bewegung“.
@@ -523,7 +523,7 @@ function schalten(){const soll=!ruhig.matches&&!document.documentElement.classLi
 new IntersectionObserver(e=>{for(const x of e){if(x.isIntersecting){if(x.target===bild&&!sicht.has(bild)&&an&&T)stoss();sicht.add(x.target)}else sicht.delete(x.target)}zuletzt=performance.now();plane()},{threshold:.12}).observe(bild);
 const spaeher=new IntersectionObserver(e=>{for(const x of e)x.isIntersecting?sicht.add(x.target):sicht.delete(x.target);plane()});spaeher.observe(bb);spaeher.observe(hb);spaeher.observe(lb);
 // Eigener Auftritt je Abschnitt, einmal beim Hineinscrollen
-const auftritt=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add('da');auftritt.unobserve(x.target)}},{threshold:.25});for(const x of [document.querySelector('#trailer .bald'),hb])auftritt.observe(x);
+const auftritt=new IntersectionObserver(e=>{for(const x of e)if(x.isIntersecting){x.target.classList.add('da');auftritt.unobserve(x.target)}},{threshold:.25});for(const x of [document.querySelector('video'),hb])auftritt.observe(x);
 addEventListener('resize',()=>an&&messen());ruhig.addEventListener('change',schalten);
 bild.addEventListener('tippen',e=>{const p=tore[(bild.riss?.v??0)>2.5?3:0];if(an&&Math.hypot((e.detail.x-p.x)/.5,e.detail.y-p.y)<p.H*.7)stoss()});
 // Knöpfe sprühen beim Drücken Funken
